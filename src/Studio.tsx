@@ -14,13 +14,23 @@ type Props = { view: number; preview: number }
 
 // Focus point, camera offset and screen position for each composition.
 const shots = [
-  [1.18, 1.47, -0.58, -2.35, 1.74, 8.95, 0.765, 0.409],
-  [1.18, 1.47, -0.58, -1.25, 0.76, 6.95, 0.757, 0.43],
-  [0.78, 1.12, -0.58, -2.2, 1.55, 7.65, 0.759, 0.4],
-  [1.18, 1.47, -0.58, 0.65, 0.38, 6.95, 0.757, 0.45],
-  [-1.08, 0.15, 0.64, -1.12, 2.15, 3.95, 0.731, 0.645],
-  [1.18, 1.47, -0.58, -1.7, 1.55, 8.4, 0.75, 0.45],
-  [0.2, 1, -0.58, -2, 1.5, 7.9, 0.76, 0.45],
+  [1.18, 1.47, -0.58, -2.35, 1.74, 8.95, 0.765, 0.409, 0],
+  [-0.69, 0.25, -0.08, 0.45, 0.96, 2.22, 0.235, 0.62, -0.04],
+  [-1.18, 0.14, 0.81, 0, 1.98, 0.001, 0.5, 0.535, 0.14],
+  [1.18, 1.49, -0.525, 0, 0, 2.85, 0.5, 0.5, 0],
+  [-1.18, 0.14, 0.81, -0.42, 1.95, 3.28, 0.26, 0.72, -0.08],
+  [1.18, 1.47, -0.58, -1.7, 1.55, 8.4, 0.75, 0.45, 0],
+  [0.57, 0.8, -0.58, -1.8, 1.85, 13.5, 0.5, 0.79, 0],
+]
+
+const compactShots = [
+  shots[0],
+  [-0.69, 0.25, -0.08, 0.32, 0.69, 2.4, 0.51, 0.73, 0],
+  [-1.18, 0.14, 0.81, 0, 2.6, 0.001, 0.51, 0.73, 0.14],
+  [1.18, 1.49, -0.525, 0, 0, 5.7, 0.51, 0.73, 0],
+  [-1.08, 0.15, 0.64, -1.12, 2.15, 3.95, 0.51, 0.8, 0],
+  shots[5],
+  shots[0],
 ]
 
 function setStaticShadows(gl: WebGLRenderer) {
@@ -28,8 +38,8 @@ function setStaticShadows(gl: WebGLRenderer) {
   gl.shadowMap.needsUpdate = true
 }
 
-function paintDisplay(display: CanvasTexture, view: number, preview: number) {
-  screen(display.image.getContext('2d')!, view, preview)
+function paintDisplay(display: CanvasTexture, view: number) {
+  screen(display.image.getContext('2d')!, view)
   display.needsUpdate = true
 }
 
@@ -43,7 +53,8 @@ function moveCamera(
   delta: number,
 ) {
   const mobile = width / height <= 1.2 || width <= 760
-  const target = shots[view]
+  const target = mobile ? compactShots[view] : shots[view]
+  const aspect = width / height
   let moving = false
   for (let i = 0; i < pose.length; i++) {
     const next =
@@ -53,20 +64,20 @@ function moveCamera(
     if (Math.abs(next - target[i]) > 0.001) moving = true
     pose[i] = next
   }
-  const [x, y, z, dx, dy, dz, u, v] = pose
+  const [x, y, z, dx, dy, dz, u, v, roll] = pose
   const focus = new Vector3(x, y, z)
   camera.position.set(dx, dy, dz).add(focus)
   camera.lookAt(focus)
+  camera.rotateZ(roll)
   if (camera instanceof PerspectiveCamera) {
-    const aspect = width / height
     camera.fov = mobile
       ? MathUtils.radToDeg(2 * Math.atan(0.32 / aspect))
       : MathUtils.radToDeg(2 * Math.atan(0.285 * Math.max(1, 1.66 / aspect)))
     camera.setViewOffset(
       width,
       height,
-      width * (0.5 - (mobile ? 0.51 : u)),
-      height * (0.5 - (mobile ? (view === 4 ? 0.8 : 0.73) : v)),
+      width * (0.5 - u),
+      height * (0.5 - v),
       width,
       height,
     )
@@ -94,7 +105,12 @@ function Room({ view, preview }: Props) {
   }, [gl, studio, motion, invalidate])
 
   useLayoutEffect(() => {
-    paintDisplay(studio.display, view, preview)
+    paintDisplay(studio.display, view)
+    invalidate()
+  }, [studio, view, invalidate])
+
+  useLayoutEffect(() => {
+    studio.setPage(view, preview)
     invalidate()
   }, [studio, view, preview, invalidate])
 

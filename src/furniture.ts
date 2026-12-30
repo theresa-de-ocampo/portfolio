@@ -121,7 +121,7 @@ export function buildStudio() {
   box(1.4, 0.067, 0.64, 0.035, black, 1.18, 0.042, -0.55)
   box(0.32, 0.6, 0.19, 0.025, black, 1.18, 0.34, -0.62)
   box(3.21, 1.89, 0.105, 0.037, black, 1.18, 1.47, -0.58)
-  const display = texture(1024, 576, () => {})
+  const display = texture(1536, 864, (ctx) => ctx.scale(1.5, 1.5))
   const panel = new THREE.Mesh(
     new THREE.PlaneGeometry(3.103, 1.745),
     new THREE.MeshBasicMaterial({ map: display }),
@@ -186,6 +186,16 @@ export function buildStudio() {
   box(0.048, 0.009, 0.39, 0.004, '#34473b', 0, 0.048, 0.61, book).rotation.x =
     0.22
 
+  // A brass-tipped pencil rests beside the open pages.
+  const pencil = group(-2.05, 0.035, 0.8)
+  pencil.rotation.y = -0.23
+  cylinder(0.018, 0.018, 0.61, '#2c514d', 0, 0, 0, pencil).rotation.x =
+    Math.PI / 2
+  cylinder(0.018, 0, 0.055, '#c19965', 0, 0, -0.33, pencil).rotation.x =
+    Math.PI / 2
+  cylinder(0.019, 0.019, 0.05, '#c4a469', 0, 0, 0.29, pencil).rotation.x =
+    Math.PI / 2
+
   // Coffee and coaster
   const mug = group(-0.69, 0, -0.08)
   shadow(-0.69, -0.08, 1.2, 0.89)
@@ -212,7 +222,37 @@ export function buildStudio() {
     0,
     mug,
   )
-  cylinder(0.211, 0.211, 0.01, '#412619', 0, 0.419, 0, mug)
+  const coffee = texture(384, 384, (ctx) => {
+    const foam = ctx.createRadialGradient(192, 192, 50, 192, 192, 192)
+    foam.addColorStop(0, '#9c6031')
+    foam.addColorStop(0.83, '#a06632')
+    foam.addColorStop(0.98, '#63331c')
+    foam.addColorStop(1, '#b67b46')
+    ctx.fillStyle = foam
+    ctx.fillRect(0, 0, 384, 384)
+    ctx.translate(192, 192)
+    ctx.rotate(-0.25)
+    ctx.fillStyle = '#fde0b2'
+    for (let i = 0; i < 6; i++) {
+      const w = 97 - 10 * i
+      const y = 61 - 25 * i
+      ctx.beginPath()
+      ctx.moveTo(0, y + 23)
+      ctx.bezierCurveTo(-w, y + 12, -w, y - 37, 0, y - 12)
+      ctx.bezierCurveTo(w, y - 37, w, y + 12, 0, y + 23)
+      ctx.fill()
+      ctx.strokeStyle = '#b57743'
+      ctx.lineWidth = 4
+      ctx.stroke()
+    }
+    ctx.strokeStyle = '#ffedcf'
+    ctx.beginPath()
+    ctx.moveTo(-2, -105)
+    ctx.quadraticCurveTo(5, -5, 0, 124)
+    ctx.stroke()
+    grain(ctx, 19)
+  })
+  cylinder(0.211, 0.211, 0.01, coffee, 0, 0.419, 0, mug)
   mesh(
     new THREE.TorusGeometry(0.125, 0.028, 12, 32),
     ceramic,
@@ -346,17 +386,17 @@ export function buildStudio() {
   sun.castShadow = true
   sun.shadow.mapSize.set(1024, 1024)
   Object.assign(sun.shadow.camera, {
-    left: -5,
-    right: 5,
-    bottom: -5,
-    top: 5,
+    left: -7,
+    right: 7,
+    bottom: -7,
+    top: 7,
     near: 0.1,
     far: 18,
   })
   sun.shadow.camera.updateProjectionMatrix()
   sun.shadow.normalBias = 0.018
   sun.shadow.bias = -0.0004
-  sun.shadow.radius = 6
+  sun.shadow.radius = 4
   room.add(sun, new THREE.HemisphereLight('#fff7ef', '#d2b69a', 1.8))
   const windowFrame = group(0, 0, 0)
   windowFrame.rotation.z = -0.12
@@ -366,7 +406,11 @@ export function buildStudio() {
     box(0.14, 10, 0.13, 0.02, '#151515', x, 3.5, 1.5, windowFrame)
   for (const y of [2.5, 4.3, 6.1])
     box(10, 0.13, 0.12, 0.02, '#151515', -3, y, 1.5, windowFrame)
-  return { room, display, sun }
+  function setPage(view: number, preview: number) {
+    journal(paper.image.getContext('2d')!, view, preview)
+    paper.needsUpdate = true
+  }
+  return { room, display, setPage }
 }
 
 export function disposeStudio(room: THREE.Group) {

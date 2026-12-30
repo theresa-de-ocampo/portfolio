@@ -245,11 +245,7 @@ function Contact() {
     <section id="contact" tabIndex={-1}>
       <div className="copy">
         <p className="label">Contact</p>
-        <h2>
-          Have something
-          <br />
-          in mind?
-        </h2>
+        <h2>Have something in mind?</h2>
         <p className="name">Let’s talk.</p>
         <a className="underlined" href="mailto:ma_theresa7@yahoo.com">
           ma_theresa7@yahoo.com
@@ -299,8 +295,10 @@ function App() {
             <div className="copy">
               <p className="label">{label}</p>
               <h2>{title}</h2>
-              <p>{description}</p>
-              {closing && <p className="closing">{closing}</p>}
+              <div className="details">
+                <p>{description}</p>
+                {closing && <p className="closing">{closing}</p>}
+              </div>
             </div>
           </section>
         ))}

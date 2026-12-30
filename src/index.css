@@ -171,13 +171,13 @@ h2 {
 .edge a span {
   font-size: 1.4em;
 }
-section:is(#work, #document, #production) .copy > p:not(.label) {
+section:is(#work, #document, #production) .details {
   max-width: 32vw;
   font-size: 1.16em;
 }
 section .copy .closing {
   margin-top: 0.75em;
-  font-size: 1em !important;
+  font-size: 0.86em;
 }
 #lab h2 {
   font-size: min(6.2vw, 10vh);
@@ -346,6 +346,172 @@ h3 {
   height: 62%;
   border-radius: 50%;
 }
+@media (min-aspect-ratio: 6/5) and (min-width: 761px) {
+  .background[data-view='work']::after {
+    background: radial-gradient(
+      ellipse 73% 84% at 100% 91%,
+      #faf3e8 33%,
+      #f7eee1ed 60%,
+      transparent 92%
+    );
+  }
+  #work {
+    justify-content: flex-end;
+    align-items: flex-end;
+    padding-bottom: 10vh;
+  }
+  #work .copy {
+    width: 47vw;
+  }
+  #work h2 {
+    font-size: min(5.6vw, 10vh);
+  }
+  #work .details {
+    max-width: 36vw;
+  }
+  .background[data-view='document']::after {
+    background: radial-gradient(
+      ellipse 38% 53% at 29% 55%,
+      #fff7e7ad 10%,
+      transparent 95%
+    );
+  }
+  #document {
+    padding: 8vh 0 0;
+  }
+  #document .copy {
+    width: min(30vw, 54vh);
+    margin-left: max(18vw, 50vw - 55vh);
+    padding-inline: 0;
+  }
+  #document h2 {
+    font-size: min(3.37vw, 6vh);
+  }
+  #document .details {
+    max-width: 27vw;
+    font-size: min(1.4vw, 2.5vh);
+  }
+  .background[data-view='production']::after {
+    background: linear-gradient(
+      180deg,
+      #162121 0%,
+      #16212124 40%,
+      #192424 100%
+    );
+  }
+  .background[data-view='production'] ~ main #document .copy,
+  .background[data-view='production'] ~ main #lab .copy {
+    color: var(--color-ivory);
+  }
+  .background[data-view='production']
+    ~ main
+    :is(#document, #lab)
+    :is(h2, .label) {
+    color: inherit;
+  }
+  .background:not([data-view='production']) ~ main #production .copy {
+    color: var(--color-ink);
+  }
+  .background:not([data-view='production']) ~ main #production .label {
+    color: var(--color-teal);
+  }
+  .background[data-view='production'] + header {
+    background: linear-gradient(#162121 60%, transparent);
+    color: var(--color-ivory);
+  }
+  .background[data-view='production'] + header nav a[aria-current]::after {
+    background: #9edac8;
+  }
+  .background[data-view='production'] + header a:hover {
+    color: #9edac8;
+  }
+  #production {
+    align-items: flex-end;
+    padding-bottom: 10vh;
+  }
+  #production .copy {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    color: var(--color-ivory);
+  }
+  #production .label {
+    grid-column: 1 / -1;
+    color: #9edac8;
+  }
+  #production h2 {
+    font-size: min(6.7vw, 11vh);
+    margin-bottom: 0;
+    color: inherit;
+  }
+  #production .details {
+    margin-bottom: 0.3em;
+    text-align: right;
+  }
+  #production .closing {
+    margin-top: 0.24em;
+  }
+  .background[data-view='lab']::after {
+    background: radial-gradient(
+      ellipse 70% 110% at 100% 48%,
+      #f7f1e9 35%,
+      #f7f1e9f2 62%,
+      transparent 86%
+    );
+  }
+  #lab {
+    justify-content: flex-end;
+    padding-right: 5vw;
+  }
+  #lab .copy {
+    width: 40vw;
+  }
+  #lab .rows {
+    width: 100%;
+  }
+  #lab h2 {
+    font-size: min(5.4vw, 9.5vh);
+  }
+  #about {
+    flex-direction: row-reverse;
+  }
+  #about img {
+    transform: rotate(-3deg);
+    border: 0.9vw solid #faf8f1;
+    border-radius: 2px;
+  }
+  #contact {
+    justify-content: center;
+    align-items: flex-start;
+    text-align: center;
+    padding-top: 7vh;
+  }
+  #contact .copy {
+    width: 100%;
+  }
+  #contact h2 {
+    margin: 0.25em 0;
+  }
+  #contact .actions {
+    justify-content: center;
+    margin-top: 0.5em;
+  }
+  #contact .name {
+    margin-bottom: 0;
+  }
+  .background[data-view='contact']::after {
+    background: radial-gradient(
+      ellipse 62% 56% at 50% 12%,
+      #faf5eddd 20%,
+      #f4eee56b 66%,
+      transparent 100%
+    );
+  }
+  #contact footer {
+    justify-content: flex-end;
+  }
+}
 @media (max-aspect-ratio: 6/5), (max-width: 760px) {
   :root {
     --gutter: 5vw;
@@ -411,7 +577,7 @@ h3 {
   #home .edge a:hover {
     color: white;
   }
-  section:is(#work, #document, #production) .copy > p:not(.label) {
+  section:is(#work, #document, #production) .details {
     max-width: 32em;
   }
   .rows {

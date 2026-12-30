@@ -47,43 +47,77 @@ export function oak(ctx: CanvasRenderingContext2D) {
   grain(ctx, 13)
 }
 
-export function journal(ctx: CanvasRenderingContext2D) {
+export function journal(ctx: CanvasRenderingContext2D, view = 0, preview = -1) {
   ctx.fillStyle = '#f4e5ce'
   ctx.fillRect(0, 0, 800, 520)
   ctx.strokeStyle = '#877661'
   ctx.lineWidth = 2
-  ctx.strokeRect(75, 65, 250, 147)
-  ctx.beginPath()
-  ctx.moveTo(75, 65)
-  ctx.lineTo(325, 212)
-  ctx.moveTo(325, 65)
-  ctx.lineTo(75, 212)
-  ctx.stroke()
-  for (let i = 0; i < 5; i++) {
-    ctx.strokeRect(78, 250 + i * 36, 17, 17)
-    ctx.fillStyle = '#978571'
-    ctx.fillRect(120, 259 + i * 36, 145 - (i % 3) * 30, 2)
+  if (view === 2) {
+    ctx.fillStyle = '#b8986930'
+    ctx.fillRect(445, 63, 220, 14)
+    for (let i = 0; i < 12; i++) {
+      const y = 106 + 17 * i
+      if (i === 3 || i === 4 || i === 9) {
+        ctx.fillStyle = '#a6bb85a6'
+        ctx.fillRect(442, y - 4, i === 4 ? 166 : 288, 14)
+      }
+      ctx.fillStyle = '#977f64'
+      ctx.fillRect(445, y, i % 5 === 4 ? 160 : 285 - (i % 3) * 10, 3)
+    }
+    for (let i = 0; i < 6; i++) {
+      ctx.fillRect(445, 335 + i * 23, 293, 1)
+      if (i < 5) {
+        ctx.fillRect(456, 345 + i * 23, 70, 3)
+        ctx.fillRect(574, 345 + i * 23, 34, 3)
+        ctx.fillRect(674, 345 + i * 23, 43, 3)
+      }
+    }
+    for (const x of [445, 555, 649, 737]) ctx.fillRect(x, 335, 1, 115)
+  } else if (view === 4 && preview >= 0) {
+    ctx.fillStyle = '#38665f'
+    ctx.font = 'bold 25px sans-serif'
+    ctx.fillText(['Gift ideas', 'PDF Merger', 'Context'][preview], 63, 107)
+    ctx.fillText(['A sketchbook', 'Merged PDF', 'Summary'][preview], 468, 107)
+    ctx.lineWidth = 3
+    for (let i = 0; i < 7; i++) {
+      ctx.strokeRect(64, 155 + i * 36, 235 - (i % 3) * 25, 1)
+    }
+    ctx.strokeRect(475, 150, 224, 239)
+    for (let i = 0; i < 4; i++) ctx.fillRect(503, 211 + i * 30, 156 - i * 8, 3)
+  } else {
+    ctx.strokeRect(75, 65, 250, 147)
+    ctx.beginPath()
+    ctx.moveTo(75, 65)
+    ctx.lineTo(325, 212)
+    ctx.moveTo(325, 65)
+    ctx.lineTo(75, 212)
+    ctx.stroke()
+    for (let i = 0; i < 5; i++) {
+      ctx.strokeRect(78, 250 + i * 36, 17, 17)
+      ctx.fillStyle = '#978571'
+      ctx.fillRect(120, 259 + i * 36, 145 - (i % 3) * 30, 2)
+    }
+    ctx.strokeRect(553, 75, 96, 44)
+    ctx.strokeRect(455, 181, 96, 45)
+    ctx.strokeRect(644, 181, 96, 45)
+    ctx.beginPath()
+    ctx.moveTo(601, 119)
+    ctx.lineTo(601, 150)
+    ctx.moveTo(503, 181)
+    ctx.lineTo(503, 150)
+    ctx.lineTo(692, 150)
+    ctx.lineTo(692, 181)
+    ctx.moveTo(467, 294)
+    ctx.lineTo(467, 418)
+    ctx.lineTo(738, 418)
+    ctx.moveTo(480, 401)
+    ctx.lineTo(538, 365)
+    ctx.lineTo(590, 375)
+    ctx.lineTo(637, 310)
+    ctx.lineTo(678, 325)
+    ctx.lineTo(726, 284)
+    ctx.stroke()
   }
-  ctx.strokeRect(553, 75, 96, 44)
-  ctx.strokeRect(455, 181, 96, 45)
-  ctx.strokeRect(644, 181, 96, 45)
-  ctx.beginPath()
-  ctx.moveTo(601, 119)
-  ctx.lineTo(601, 150)
-  ctx.moveTo(503, 181)
-  ctx.lineTo(503, 150)
-  ctx.lineTo(692, 150)
-  ctx.lineTo(692, 181)
-  ctx.moveTo(467, 294)
-  ctx.lineTo(467, 418)
-  ctx.lineTo(738, 418)
-  ctx.moveTo(480, 401)
-  ctx.lineTo(538, 365)
-  ctx.lineTo(590, 375)
-  ctx.lineTo(637, 310)
-  ctx.lineTo(678, 325)
-  ctx.lineTo(726, 284)
-  ctx.stroke()
   const shade = ctx.createLinearGradient(345, 0, 455, 0)
   shade.addColorStop(0, 'transparent')
   shade.addColorStop(0.5, '#865e3888')
@@ -93,11 +127,7 @@ export function journal(ctx: CanvasRenderingContext2D) {
   grain(ctx, 14)
 }
 
-export function screen(
-  ctx: CanvasRenderingContext2D,
-  view: number,
-  preview: number,
-) {
+export function screen(ctx: CanvasRenderingContext2D, view: number) {
   const mint = '#6db7a5'
   const silver = '#657473'
   function rect(
@@ -157,28 +187,30 @@ export function screen(
     for (let i = 0; i < 4; i++) rect(102 + i * 150, 365, 2, 108, '#777e79')
     title('Technical report', 655, 160)
     lines(655, 224, 8, 1.3)
-  } else if (view === 3 || (view === 4 && preview === 1)) {
-    const pdf = view === 4
+  } else if (view === 3) {
+    rect(0, 0, 1024, 576, '#202b2b', 0)
     for (let i = 0; i < 2; i++) {
-      const x = 170 + i * 495
-      rect(x, 160, 190, 225, '#38504d', 18)
-      for (let j = 0; j < 3; j++) rect(x + 25, 193 + j * 54, 140, 36, mint, 12)
-      title(
-        pdf ? ['Two PDFs', 'Merged PDF'][i] : 'PostgreSQL ' + [13, 17][i],
-        x - 6,
-        449,
-        29,
-      )
+      const x = 330 + i * 360
+      ctx.lineWidth = 2
+      ctx.strokeStyle = mint
+      for (let j = 0; j < 3; j++) {
+        ctx.beginPath()
+        ctx.ellipse(x, 164 + 28 * j, 61, 18, 0, 0, Math.PI * 2)
+        ctx.stroke()
+      }
+      title(['13', '17'][i], x - 14, 276, 25)
     }
-    title('⟶', 455, 299, 85)
-  } else if (view === 4 && preview >= 0) {
-    title(preview === 0 ? 'Gift ideas' : 'Conversation', 75, 139, 42)
-    rect(72, 197, 415, 305, '#344943', 16)
-    lines(111, 245, 8, 1.4)
-    title('→', 524, 362, 60)
-    rect(625, 241, 319, 207, '#305c52', 18)
-    title(preview === 0 ? 'A sketchbook' : 'Summary', 675, 312)
-    lines(675, 351, 2)
+    ctx.strokeStyle = '#a2c6b9'
+    ctx.beginPath()
+    ctx.moveTo(420, 190)
+    ctx.lineTo(597, 190)
+    ctx.lineTo(584, 177)
+    ctx.moveTo(597, 190)
+    ctx.lineTo(584, 203)
+    ctx.stroke()
+    for (let i = 0; i < 90; i++) {
+      rect(i * 12, 308, 1, 92 + 45 * Math.sin(i * 0.33), '#344343', 0)
+    }
   } else {
     rect(0, 55, 232, 521, '#303839', 0)
     rect(22, 155, 189, 38, '#36564f')
