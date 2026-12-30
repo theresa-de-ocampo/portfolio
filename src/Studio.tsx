@@ -24,13 +24,13 @@ const shots = [
 ]
 
 const compactShots = [
-  shots[0],
-  [-0.69, 0.25, -0.08, 0.32, 0.69, 2.4, 0.51, 0.73, 0],
-  [-1.18, 0.14, 0.81, 0, 2.6, 0.001, 0.51, 0.73, 0.14],
-  [1.18, 1.49, -0.525, 0, 0, 5.7, 0.51, 0.73, 0],
-  [-1.08, 0.15, 0.64, -1.12, 2.15, 3.95, 0.51, 0.8, 0],
+  [0.48, 1.02, -0.4, -2.4, 1.5, 7.4, 0.5, 0.31, 0],
+  [-0.69, 0.25, -0.08, 0.25, 0.83, 1.14, 0.43, 0.32, -0.09],
+  [-1.18, 0.14, 0.81, 0, 1.54, 0.001, 0.5, 0.55, 1.71],
+  [1.18, 1.49, -0.525, 0, 0, 2.53, 0.5, 0.42, 0],
+  [-1.18, 0.14, 0.81, -0.95, 1.64, 2.45, 0.53, 0.36, -0.1],
   shots[5],
-  shots[0],
+  [0.5, 0.63, -0.58, -2.2, 1.7, 9.4, 0.49, 0.74, 0],
 ]
 
 function setStaticShadows(gl: WebGLRenderer) {
@@ -57,10 +57,9 @@ function moveCamera(
   const aspect = width / height
   let moving = false
   for (let i = 0; i < pose.length; i++) {
-    const next =
-      reduced || mobile
-        ? target[i]
-        : MathUtils.damp(pose[i], target[i], 6, Math.min(delta, 0.05))
+    const next = reduced
+      ? target[i]
+      : MathUtils.damp(pose[i], target[i], 6, Math.min(delta, 0.05))
     if (Math.abs(next - target[i]) > 0.001) moving = true
     pose[i] = next
   }
@@ -70,8 +69,9 @@ function moveCamera(
   camera.lookAt(focus)
   camera.rotateZ(roll)
   if (camera instanceof PerspectiveCamera) {
+    const compactScale = Math.max(0.32 / aspect, 0.39)
     camera.fov = mobile
-      ? MathUtils.radToDeg(2 * Math.atan(0.32 / aspect))
+      ? MathUtils.radToDeg(2 * Math.atan(compactScale))
       : MathUtils.radToDeg(2 * Math.atan(0.285 * Math.max(1, 1.66 / aspect)))
     camera.setViewOffset(
       width,
@@ -91,7 +91,8 @@ function Room({ view, preview }: Props) {
   const [motion] = useState(() =>
     window.matchMedia('(prefers-reduced-motion: reduce)'),
   )
-  const [pose] = useState(() => shots[view].slice())
+  const compact = size.width / size.height <= 1.2 || size.width <= 760
+  const [pose] = useState(() => (compact ? compactShots : shots)[view].slice())
   useEffect(() => {
     setStaticShadows(gl)
     motion.addEventListener('change', invalidateFrame)
@@ -110,9 +111,9 @@ function Room({ view, preview }: Props) {
   }, [studio, view, invalidate])
 
   useLayoutEffect(() => {
-    studio.setPage(view, preview)
+    studio.setPage(view, preview, compact)
     invalidate()
-  }, [studio, view, preview, invalidate])
+  }, [studio, view, preview, compact, invalidate])
 
   useFrame((_, delta) => {
     const moving = moveCamera(

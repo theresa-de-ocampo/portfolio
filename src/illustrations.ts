@@ -47,12 +47,40 @@ export function oak(ctx: CanvasRenderingContext2D) {
   grain(ctx, 13)
 }
 
-export function journal(ctx: CanvasRenderingContext2D, view = 0, preview = -1) {
+export function journal(
+  ctx: CanvasRenderingContext2D,
+  view = 0,
+  preview = -1,
+  compact = false,
+) {
   ctx.fillStyle = '#f4e5ce'
   ctx.fillRect(0, 0, 800, 520)
   ctx.strokeStyle = '#877661'
   ctx.lineWidth = 2
-  if (view === 2) {
+  if (view === 2 && compact) {
+    ctx.save()
+    ctx.translate(400, 520)
+    ctx.rotate(-Math.PI / 2)
+    for (let i = 0; i < 10; i++) {
+      const y = 45 + i * 17
+      if (i === 3 || i === 4 || i === 8) {
+        ctx.fillStyle = '#a6bb85a6'
+        ctx.fillRect(38, y - 4, i === 4 ? 252 : 438, 13)
+      }
+      ctx.fillStyle = '#977f64'
+      ctx.fillRect(42, y, i % 5 === 4 ? 245 : 434 - (i % 3) * 20, 3)
+    }
+    for (let i = 0; i < 5; i++) {
+      ctx.fillRect(42, 238 + i * 27, 434, 1)
+      if (i < 4) {
+        ctx.fillRect(54, 250 + i * 27, 105, 3)
+        ctx.fillRect(223, 250 + i * 27, 51, 3)
+        ctx.fillRect(377, 250 + i * 27, 55, 3)
+      }
+    }
+    for (const x of [42, 203, 347, 476]) ctx.fillRect(x, 238, 1, 108)
+    ctx.restore()
+  } else if (view === 2) {
     ctx.fillStyle = '#b8986930'
     ctx.fillRect(445, 63, 220, 14)
     for (let i = 0; i < 12; i++) {

@@ -406,8 +406,8 @@ export function buildStudio() {
     box(0.14, 10, 0.13, 0.02, '#151515', x, 3.5, 1.5, windowFrame)
   for (const y of [2.5, 4.3, 6.1])
     box(10, 0.13, 0.12, 0.02, '#151515', -3, y, 1.5, windowFrame)
-  function setPage(view: number, preview: number) {
-    journal(paper.image.getContext('2d')!, view, preview)
+  function setPage(view: number, preview: number, compact: boolean) {
+    journal(paper.image.getContext('2d')!, view, preview, compact)
     paper.needsUpdate = true
   }
   return { room, display, setPage }

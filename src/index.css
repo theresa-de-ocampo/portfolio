@@ -643,14 +643,34 @@ h3 {
   #lab h2 {
     font-size: clamp(38px, 10.8vw, 76px);
   }
-  .background::after,
-  .background[data-view='lab']::after {
+  .background::after {
+    background: none;
+  }
+  .background[data-view='home']::after {
+    background: linear-gradient(transparent 39%, #f6eee2b3 49%, #f6eee2 58%);
+  }
+  .background[data-view='work']::after {
+    background: linear-gradient(transparent 29%, #281a1266 45%, #241c17f5 71%);
+  }
+  .background[data-view='document']::after {
+    background: linear-gradient(#f5e7d1a8, #f5e7d130 48%, transparent 65%);
+  }
+  .background[data-view='production']::after {
     background: linear-gradient(
-      #f7f1e9 0%,
-      #f7f1e9f5 44%,
-      #f7f1e9c2 58%,
-      transparent 76%
+      #192626 16%,
+      #19262624 27%,
+      #19262642 42%,
+      #192626 63%
     );
+  }
+  .background[data-view='lab']::after {
+    background: linear-gradient(transparent 26%, #16252294 39%, #162522f5 66%);
+  }
+  .background[data-view='contact']::after {
+    background: linear-gradient(#f8f1e8db 0%, #f8f1e8ae 33%, transparent 58%);
+  }
+  .background[data-view='about']::after {
+    background: #f4e8d9;
   }
   .fallback {
     top: 50%;
@@ -661,23 +681,110 @@ h3 {
     font-size: 12px;
   }
   #home,
-  #contact {
-    padding-bottom: 39svh;
+  #work,
+  #production,
+  #lab {
+    align-items: flex-end;
+    padding-bottom: 7svh;
   }
-  #home .edge,
+  #home {
+    padding-block: 34svh 10svh;
+  }
+  #home .copy {
+    padding-top: 1.5em;
+  }
+  #home h1 {
+    font-size: clamp(36px, 10.8vw, 68px);
+    margin-block: 0.32em;
+  }
+  #home .actions {
+    margin-top: 1.2em;
+  }
+  section:is(#work, #production) {
+    padding-top: 39svh;
+  }
+  #work h2,
+  #production h2 {
+    margin: 0.32em 0;
+  }
+  section#document {
+    padding-block: 16svh 38svh;
+  }
+  #document .copy {
+    width: min(74vw, 32em);
+    margin-inline: auto;
+  }
+  #document h2 {
+    font-size: clamp(29px, 8.25vw, 57px);
+    margin-block: 0.35em;
+  }
+  #document .details {
+    font-size: clamp(15px, 4vw, 21px);
+    line-height: 1.36;
+  }
+  #document .stack {
+    margin-top: 0.8em;
+    font-size: max(13px, 0.78em);
+  }
+  #contact {
+    padding-block: 8svh 42svh;
+  }
+  #contact .actions {
+    margin-top: 0.75em;
+  }
   #contact .edge {
     color: white;
     text-shadow: 0 1px 5px #211508;
   }
-  .background:is([data-view='home'], [data-view='contact'])::before {
+  .background[data-view='contact']::before {
     content: '';
     position: absolute;
     inset: 86% 0 0;
     background: linear-gradient(transparent, #241a13b8);
     z-index: 1;
   }
-  #home .edge a:hover {
-    color: white;
+  :is(#work, #production, #lab) .copy {
+    color: var(--color-ivory);
+  }
+  :is(#work, #production, #lab) :is(h2, h3) {
+    color: inherit;
+  }
+  :is(#work, #production, #lab) :is(.label, .stack) {
+    color: #a5decf;
+  }
+  :is(#work, #production, #lab) a:hover {
+    color: #a5decf;
+  }
+  #lab .rows a {
+    border-color: #f4f1ea52;
+  }
+  .background:is(
+      [data-view='work'],
+      [data-view='production'],
+      [data-view='lab']
+    )
+    + header {
+    background: linear-gradient(#1c2423ed, #1c2423aa 72%, transparent);
+    color: var(--color-ivory);
+  }
+  .background:is(
+      [data-view='work'],
+      [data-view='production'],
+      [data-view='lab']
+    )
+    + header
+    :is(a:hover, a[aria-current]) {
+    color: #a5decf;
+  }
+  .background:is(
+      [data-view='work'],
+      [data-view='production'],
+      [data-view='lab']
+    )
+    + header
+    nav
+    a[aria-current]::after {
+    background: #a5decf;
   }
   section:is(#work, #document, #production) .details {
     max-width: 32em;
@@ -691,11 +798,27 @@ h3 {
     padding: 1.2vh 0;
     font-size: 0.86em;
   }
-  #lab {
-    padding-bottom: 30svh;
+  section#lab {
+    padding-top: 30svh;
+    padding-bottom: 4svh;
   }
-  .background[data-view='lab']::after {
-    background: linear-gradient(#f7f1e9 0 52%, #f7f1e9ed 66%, transparent 83%);
+  #lab h2 {
+    margin-block: 0.3em;
+  }
+  #lab .rows {
+    margin-top: 2vh;
+  }
+  #lab .rows a:focus-visible {
+    outline-color: #a5decf;
+  }
+  .background:is(
+      [data-view='work'],
+      [data-view='production'],
+      [data-view='lab']
+    )
+    + header
+    a:focus-visible {
+    outline-color: #a5decf;
   }
   section#about {
     background: #f4e8d9;
@@ -740,6 +863,33 @@ h3 {
     margin-top: 1.4em;
   }
 }
+@media (max-width: 760px) and (max-height: 740px) {
+  #home {
+    padding-block: 27svh 9svh;
+  }
+  #home .copy {
+    padding-top: 0;
+  }
+  #home .actions {
+    margin-top: 0.8em;
+  }
+  section:is(#work, #production) {
+    padding-top: 32svh;
+    padding-bottom: 5svh;
+  }
+  section#document {
+    padding-block: 11svh 33svh;
+  }
+  section#lab {
+    padding-top: 23svh;
+  }
+  #lab .rows a {
+    padding-block: 0.8vh;
+  }
+  #contact {
+    padding-block: 5svh 35svh;
+  }
+}
 @media (max-width: 560px) {
   :root {
     --header: 92px;
@@ -762,8 +912,12 @@ h3 {
     padding-inline: 0.85em;
     min-height: 32px;
   }
-  section,
-  section:not(#home, #contact, #about) {
-    padding-top: 3svh;
+  .background:is(
+      [data-view='work'],
+      [data-view='production'],
+      [data-view='lab']
+    )
+    + header {
+    background: #1c2423f5;
   }
 }
