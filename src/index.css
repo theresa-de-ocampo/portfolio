@@ -710,13 +710,11 @@ h3 {
   }
   #about .introduction {
     padding-top: calc(var(--portrait-size) + var(--portrait-inset) + 1.5em);
-    text-align: center;
     margin-bottom: 1.6em;
   }
   #about .lead {
-    max-width: 29em;
-    margin-inline: auto;
     font-size: 1.15em;
+    text-wrap: pretty;
   }
   #about .copy > p {
     font-size: 1em;
