@@ -1,17 +1,17 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 @font-face {
-  font-family: 'DM Sans Variable';
+  font-family: "DM Sans Variable";
   font-weight: 100 1000;
   font-display: swap;
-  src: url('@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2')
-    format('woff2');
+  src: url("@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2")
+    format("woff2");
 }
 
 @theme {
   --color-ivory: #f4f1ea;
   --color-ink: #242826;
   --color-teal: #38665f;
-  --font-sans: 'DM Sans Variable', sans-serif;
+  --font-sans: "DM Sans Variable", sans-serif;
 }
 :root {
   --gutter: 3.35vw;
@@ -73,7 +73,7 @@ nav a {
   position: relative;
 }
 nav a[aria-current]::after {
-  content: '';
+  content: "";
   position: absolute;
   inset: auto 0 2px;
   height: 2px;
@@ -215,7 +215,7 @@ h3 {
   font-weight: 700;
 }
 #about {
-  justify-content: flex-end;
+  justify-content: flex-start;
   isolation: isolate;
 }
 #about .copy {
@@ -282,7 +282,7 @@ h3 {
   height: 100%;
   object-fit: cover;
   object-position: left top;
-  transform: scale(1.55);
+  transform: translateX(100%) scale(-1.55, 1.55);
   transform-origin: top left;
 }
 .portrait {
@@ -290,7 +290,7 @@ h3 {
   --scene-width: max(100cqw, 177.68cqh);
   --scene-height: max(100cqh, 56.28cqw);
   --photo-width: calc(var(--scene-width) * 0.33);
-  --photo-left: calc(
+  --photo-right: calc(
     var(--scene-width) * 0.102 + (100cqw - var(--scene-width)) * var(--crop-x)
   );
   --photo-top: calc(
@@ -299,7 +299,7 @@ h3 {
 }
 .portrait .original {
   width: var(--photo-width);
-  left: var(--photo-left);
+  right: var(--photo-right);
   top: var(--photo-top);
   z-index: 1;
   mix-blend-mode: darken;
@@ -338,7 +338,7 @@ h3 {
   inset: 0;
 }
 .background::after {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
   background: radial-gradient(
@@ -349,7 +349,7 @@ h3 {
     transparent 100%
   );
 }
-.background[data-view='lab']::after {
+.background[data-view="lab"]::after {
   background: radial-gradient(
     ellipse 64% 100% at 0% 50%,
     #f7f1e9 40%,
@@ -357,7 +357,7 @@ h3 {
     transparent 87%
   );
 }
-.background[data-view='about']::after {
+.background[data-view="about"]::after {
   background: #f4e8d9;
 }
 .fallback {
@@ -407,7 +407,7 @@ h3 {
 
 .fallback b::before,
 .fallback b::after {
-  content: '';
+  content: "";
   position: absolute;
   background: #242826;
   top: 100%;
@@ -435,7 +435,7 @@ h3 {
     3px 7px 8px #58392230;
 }
 .fallback span::after {
-  content: '';
+  content: "";
   position: absolute;
   right: -22%;
   top: 18%;
@@ -445,7 +445,7 @@ h3 {
   border-radius: 50%;
 }
 @media (min-aspect-ratio: 6/5) and (min-width: 761px) {
-  .background[data-view='work']::after {
+  .background[data-view="work"]::after {
     background: radial-gradient(
       ellipse 73% 84% at 100% 91%,
       #faf3e8 33%,
@@ -467,7 +467,7 @@ h3 {
   #work .details {
     max-width: 36vw;
   }
-  .background[data-view='document']::after {
+  .background[data-view="document"]::after {
     background: radial-gradient(
       ellipse 38% 53% at 29% 55%,
       #fff7e7ad 10%,
@@ -489,7 +489,7 @@ h3 {
     max-width: 27vw;
     font-size: min(1.4vw, 2.5vh);
   }
-  .background[data-view='production']::after {
+  .background[data-view="production"]::after {
     background: linear-gradient(
       180deg,
       #162121 0%,
@@ -497,30 +497,30 @@ h3 {
       #192424 100%
     );
   }
-  .background[data-view='production'] ~ main #document .copy,
-  .background[data-view='production'] ~ main #lab .copy {
+  .background[data-view="production"] ~ main #document .copy,
+  .background[data-view="production"] ~ main #lab .copy {
     color: var(--color-ivory);
   }
-  .background[data-view='production']
+  .background[data-view="production"]
     ~ main
     :is(#document, #lab)
     :is(h2, .label) {
     color: inherit;
   }
-  .background:not([data-view='production']) ~ main #production .copy {
+  .background:not([data-view="production"]) ~ main #production .copy {
     color: var(--color-ink);
   }
-  .background:not([data-view='production']) ~ main #production .label {
+  .background:not([data-view="production"]) ~ main #production .label {
     color: var(--color-teal);
   }
-  .background[data-view='production'] + header {
+  .background[data-view="production"] + header {
     background: linear-gradient(#162121 60%, transparent);
     color: var(--color-ivory);
   }
-  .background[data-view='production'] + header nav a[aria-current]::after {
+  .background[data-view="production"] + header nav a[aria-current]::after {
     background: #9edac8;
   }
-  .background[data-view='production'] + header a:hover {
+  .background[data-view="production"] + header a:hover {
     color: #9edac8;
   }
   #production {
@@ -547,13 +547,13 @@ h3 {
     margin-bottom: 0.3em;
     text-align: right;
   }
-  .background[data-view='production'] ~ main .stack {
+  .background[data-view="production"] ~ main .stack {
     color: #9edac8;
   }
   #production .closing {
     margin-top: 0.24em;
   }
-  .background[data-view='lab']::after {
+  .background[data-view="lab"]::after {
     background: radial-gradient(
       ellipse 70% 110% at 100% 48%,
       #f7f1e9 35%,
@@ -574,16 +574,16 @@ h3 {
   #lab h2 {
     font-size: min(5.4vw, 9.5vh);
   }
-  .background[data-view='about'] + header {
+  .background[data-view="about"] + header {
     background: transparent;
   }
   #about .copy {
-    margin-right: 3vw;
+    margin-left: 3vw;
   }
   #about .portrait {
     opacity: 0;
   }
-  .background[data-view='about'] ~ main #about .portrait {
+  .background[data-view="about"] ~ main #about .portrait {
     opacity: 1;
   }
   @media (prefers-reduced-motion: no-preference) {
@@ -610,7 +610,7 @@ h3 {
   #contact .name {
     margin-bottom: 0;
   }
-  .background[data-view='contact']::after {
+  .background[data-view="contact"]::after {
     background: radial-gradient(
       ellipse 62% 56% at 50% 12%,
       #faf5eddd 20%,
@@ -654,12 +654,12 @@ h3 {
   .background::after {
     background: none;
   }
-  .background[data-view='home']::after {
+  .background[data-view="home"]::after {
     background: linear-gradient(transparent 39%, #f6eee2b3 49%, #f6eee2 58%);
     opacity: calc(1 - var(--home-exit, 0));
   }
-  .background[data-view='home'] ~ main #home::before {
-    content: '';
+  .background[data-view="home"] ~ main #home::before {
+    content: "";
     position: absolute;
     inset: 0;
     z-index: -1;
@@ -672,16 +672,16 @@ h3 {
       transparent
     );
   }
-  .background[data-view='home'] ~ main #work {
+  .background[data-view="home"] ~ main #work {
     background: linear-gradient(transparent 12%, #f6eee2ed 38%, #f6eee2 50%);
   }
-  .background[data-view='work']::after {
+  .background[data-view="work"]::after {
     background: linear-gradient(transparent 29%, #281a1266 45%, #241c17f5 71%);
   }
-  .background[data-view='document']::after {
+  .background[data-view="document"]::after {
     background: linear-gradient(#f5e7d1a8, #f5e7d130 48%, transparent 65%);
   }
-  .background[data-view='production']::after {
+  .background[data-view="production"]::after {
     background: linear-gradient(
       #192626 16%,
       #19262624 27%,
@@ -689,10 +689,10 @@ h3 {
       #192626 63%
     );
   }
-  .background[data-view='lab']::after {
+  .background[data-view="lab"]::after {
     background: linear-gradient(transparent 26%, #16252266 46%, #162522e0 80%);
   }
-  .background:is([data-view='about'], [data-view='contact'])::after {
+  .background:is([data-view="about"], [data-view="contact"])::after {
     background: linear-gradient(
       #f7f1e9 0%,
       #f7f1e9f5 44%,
@@ -763,22 +763,22 @@ h3 {
     color: white;
     text-shadow: 0 1px 5px #211508;
   }
-  .background:is([data-view='about'], [data-view='contact'])::before {
-    content: '';
+  .background:is([data-view="about"], [data-view="contact"])::before {
+    content: "";
     position: absolute;
     inset: 86% 0 0;
     background: linear-gradient(transparent, #241a13b8);
     z-index: 1;
   }
-  .background:not([data-view='home']) ~ main #work .copy,
+  .background:not([data-view="home"]) ~ main #work .copy,
   :is(#production, #lab) .copy {
     color: var(--color-ivory);
   }
-  .background:not([data-view='home']) ~ main #work h2,
+  .background:not([data-view="home"]) ~ main #work h2,
   :is(#production, #lab) :is(h2, h3) {
     color: inherit;
   }
-  .background:not([data-view='home']) ~ main #work :is(.label, .stack),
+  .background:not([data-view="home"]) ~ main #work :is(.label, .stack),
   :is(#production, #lab) :is(.label, .stack) {
     color: #a5decf;
   }
@@ -789,27 +789,27 @@ h3 {
     border-color: #f4f1ea52;
   }
   .background:is(
-      [data-view='work'],
-      [data-view='production'],
-      [data-view='lab']
+      [data-view="work"],
+      [data-view="production"],
+      [data-view="lab"]
     )
     + header {
     background: linear-gradient(#1c2423ed, #1c2423aa 72%, transparent);
     color: var(--color-ivory);
   }
   .background:is(
-      [data-view='work'],
-      [data-view='production'],
-      [data-view='lab']
+      [data-view="work"],
+      [data-view="production"],
+      [data-view="lab"]
     )
     + header
     :is(a:hover, a[aria-current]) {
     color: #a5decf;
   }
   .background:is(
-      [data-view='work'],
-      [data-view='production'],
-      [data-view='lab']
+      [data-view="work"],
+      [data-view="production"],
+      [data-view="lab"]
     )
     + header
     nav
@@ -842,9 +842,9 @@ h3 {
     outline-color: #a5decf;
   }
   .background:is(
-      [data-view='work'],
-      [data-view='production'],
-      [data-view='lab']
+      [data-view="work"],
+      [data-view="production"],
+      [data-view="lab"]
     )
     + header
     a:focus-visible {
@@ -854,7 +854,7 @@ h3 {
     isolation: isolate;
   }
   #lab::before {
-    content: '';
+    content: "";
     position: absolute;
     inset: 0;
     z-index: -1;
@@ -869,11 +869,11 @@ h3 {
   #about .portrait {
     background: #f4e8d9;
   }
-  .background:is([data-view='lab'], [data-view='about'])
+  .background:is([data-view="lab"], [data-view="about"])
     ~ main
     #about
     .portrait::after {
-    content: '';
+    content: "";
     position: absolute;
     inset: 0 0 auto;
     height: clamp(90px, 19svh, 170px);
@@ -897,10 +897,11 @@ h3 {
   }
   .portrait img:first-child {
     object-position: 0 0;
-    transform: scale(1.3);
+    transform: translateX(100%) scale(-1.3, 1.3);
   }
   .portrait .original {
     top: var(--portrait-inset);
+    right: auto;
     left: 50%;
     transform: translateX(-50%);
     width: var(--portrait-size);
@@ -920,7 +921,7 @@ h3 {
   #home {
     padding-block: 27svh 9svh;
   }
-  .background[data-view='home'] ~ main #home::before {
+  .background[data-view="home"] ~ main #home::before {
     background: linear-gradient(
       transparent 22%,
       #f6eee2ee 36%,
@@ -992,9 +993,9 @@ h3 {
     min-height: 32px;
   }
   .background:is(
-      [data-view='work'],
-      [data-view='production'],
-      [data-view='lab']
+      [data-view="work"],
+      [data-view="production"],
+      [data-view="lab"]
     )
     + header {
     background: #1c2423f5;
