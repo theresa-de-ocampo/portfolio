@@ -1,122 +1,314 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import {
+  Component,
+  lazy,
+  Suspense,
+  useLayoutEffect,
+  useState,
+  type ReactNode,
+} from 'react'
+import portrait from './assets/profile/portrait.webp'
+import resume from './assets/profile/resume.pdf'
 
-function App() {
-  const [count, setCount] = useState(0)
+const Studio = lazy(() => import('./Studio'))
+const sections = [
+  'home',
+  'work',
+  'document',
+  'production',
+  'lab',
+  'about',
+  'contact',
+]
+const projects = [
+  {
+    label: '01 / WAKULI',
+    title: <>Coffee. On repeat.</>,
+    description: 'Subscriptions, payments, and the systems connecting them.',
+    closing: 'Four years of building what happens behind the checkout.',
+  },
+  {
+    label: '02 / DOCUMENT AI',
+    title: (
+      <>
+        There’s a lot buried
+        <br />
+        in a PDF.
+      </>
+    ),
+    description:
+      'Making technical reports searchable—and generating 1,000+ synthetic reports to help evaluate retrieval.',
+  },
+  {
+    label: '03 / PRODUCTION ENGINEERING',
+    title: (
+      <>
+        Move the database.
+        <br />
+        Keep every record.
+      </>
+    ),
+    description: 'PostgreSQL 13 → 17.',
+    closing: 'Zero data loss. Minimal downtime.',
+  },
+]
+const lab = [
+  [
+    'Gift Genie',
+    'A little help for the hard-to-buy-for.',
+    'ai-learning-lab/tree/main/projects/gift-genie',
+  ],
+  ['PDF Merger', 'Merge the files. Skip the upload.', 'pdf-merger'],
+  [
+    'Context experiments',
+    'What should an AI remember—and what can it let go?',
+    'ai-learning-lab/tree/main/scrims/06-context-engineering',
+  ],
+]
+const github = 'https://github.com/theresa-de-ocampo/'
 
+class SceneBoundary extends Component<{ children: ReactNode }> {
+  state = { failed: false }
+  static getDerivedStateFromError() {
+    return { failed: true }
+  }
+  render() {
+    return this.state.failed ? null : this.props.children
+  }
+}
+
+function useSection() {
+  const [active, setActive] = useState(0)
+  useLayoutEffect(() => {
+    const elements = sections.map((id) => document.getElementById(id)!)
+    const initial = elements.find(
+      (element) => '#' + element.id === location.hash,
+    )
+    initial?.scrollIntoView()
+    function update() {
+      const index = elements.findLastIndex(
+        (element) =>
+          element.getBoundingClientRect().top <= window.innerHeight * 0.45,
+      )
+      setActive(Math.max(0, index))
+    }
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
+  }, [])
+  return active
+}
+
+function Header({ active }: { active: number }) {
+  const current = active >= 1 && active <= 3 ? 'work' : sections[active]
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
+    <header>
+      <a href="#home" className="brand" aria-label="Theresa, home">
+        theresa.
+      </a>
+      <nav aria-label="Main">
+        {['Work', 'Lab', 'About', 'Contact'].map((label) => (
+          <a
+            key={label}
+            href={'#' + label.toLowerCase()}
+            aria-current={
+              current === label.toLowerCase() ? 'location' : undefined
+            }
+          >
+            {label}
+          </a>
+        ))}
+        <a
+          className="resume"
+          href={resume}
+          download="Theresa De Ocampo - Resume.pdf"
         >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+          Résumé
+        </a>
+      </nav>
+    </header>
   )
 }
 
+function Home() {
+  return (
+    <section id="home" tabIndex={-1}>
+      <div className="copy">
+        <p className="label">Full-stack &amp; AI engineering</p>
+        <h1>
+          I build things
+          <br />
+          that work
+          <br />
+          in the real world.
+        </h1>
+        <p className="name">Theresa De Ocampo</p>
+        <p>Web products, cloud systems, and AI applications.</p>
+        <div className="actions">
+          <a className="primary" href="#work">
+            Explore my work
+          </a>
+          <a className="underlined" href="#about">
+            About me
+          </a>
+        </div>
+      </div>
+      <div className="edge">
+        <span>Based in the Philippines</span>
+        <a href="#work">
+          Scroll to see my work <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </section>
+  )
+}
+
+function Lab({ preview }: { preview: (index: number) => void }) {
+  return (
+    <section id="lab" tabIndex={-1}>
+      <div className="copy">
+        <p className="label">The Lab</p>
+        <h2>
+          Made out of
+          <br />
+          curiosity.
+        </h2>
+        <p>Side projects, useful little tools, and learning experiments.</p>
+        <div
+          className="rows"
+          onMouseLeave={() => preview(-1)}
+          onBlur={() => preview(-1)}
+        >
+          {lab.map(([title, description, path], i) => (
+            <a
+              key={path}
+              href={github + path}
+              onMouseEnter={() => preview(i)}
+              onFocus={() => preview(i)}
+            >
+              <span>0{i + 1}</span>
+              <div>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </div>
+              <span aria-hidden="true">↗</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function About() {
+  return (
+    <section id="about" tabIndex={-1}>
+      <div className="copy">
+        <p className="label">About</p>
+        <h2>Hi, I’m Theresa.</h2>
+        <p>
+          I like understanding how things work—and figuring out how to make them
+          useful.
+        </p>
+        <p>
+          I graduated as batch valedictorian from the Polytechnic University of
+          the Philippines in 2022. Since then, I’ve been building web products,
+          working through production challenges, and exploring what AI can make
+          possible.
+        </p>
+        <p>
+          I enjoy connecting the pieces: the interface people use, the systems
+          behind it, and the conversations that turn an idea into something
+          buildable.
+        </p>
+        <p>
+          Outside the editor: badminton, jogging, and aspiring to be a better
+          cook.
+        </p>
+      </div>
+      <img
+        src={portrait}
+        alt="Portrait of Theresa De Ocampo"
+        width="960"
+        height="1344"
+        loading="lazy"
+      />
+    </section>
+  )
+}
+
+function Contact() {
+  return (
+    <section id="contact" tabIndex={-1}>
+      <div className="copy">
+        <p className="label">Contact</p>
+        <h2>
+          Have something
+          <br />
+          in mind?
+        </h2>
+        <p className="name">Let’s talk.</p>
+        <a className="underlined" href="mailto:ma_theresa7@yahoo.com">
+          ma_theresa7@yahoo.com
+        </a>
+        <div className="actions">
+          <a href="https://www.linkedin.com/in/ma-theresa7/">LinkedIn ↗</a>
+          <a href={github}>GitHub ↗</a>
+          <a href={resume} download="Theresa De Ocampo - Resume.pdf">
+            Résumé ↓
+          </a>
+        </div>
+      </div>
+      <footer className="edge">
+        Theresa De Ocampo · {new Date().getFullYear()}
+      </footer>
+    </section>
+  )
+}
+
+function App() {
+  const active = useSection()
+  const [preview, setPreview] = useState(-1)
+  return (
+    <>
+      <div
+        className="background"
+        data-view={sections[active]}
+        aria-hidden="true"
+      >
+        <div className="fallback">
+          <i />
+          <b />
+          <span />
+          <em />
+        </div>
+        <SceneBoundary>
+          <Suspense fallback={null}>
+            <Studio view={active} preview={preview} />
+          </Suspense>
+        </SceneBoundary>
+      </div>
+      <Header active={active} />
+      <main>
+        <Home />
+        {projects.map(({ label, title, description, closing }, i) => (
+          <section id={sections[i + 1]} key={label} tabIndex={-1}>
+            <div className="copy">
+              <p className="label">{label}</p>
+              <h2>{title}</h2>
+              <p>{description}</p>
+              {closing && <p className="closing">{closing}</p>}
+            </div>
+          </section>
+        ))}
+        <Lab preview={setPreview} />
+        <About />
+        <Contact />
+      </main>
+    </>
+  )
+}
 export default App
