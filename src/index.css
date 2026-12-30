@@ -179,6 +179,14 @@ section .copy .closing {
   margin-top: 0.75em;
   font-size: 0.86em;
 }
+.stack {
+  margin-top: 1.3em;
+  color: var(--color-teal);
+  font-size: max(0.78em, 14px);
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
 #lab h2 {
   font-size: min(6.2vw, 10vh);
 }
@@ -448,6 +456,9 @@ h3 {
   #production .details {
     margin-bottom: 0.3em;
     text-align: right;
+  }
+  .background[data-view='production'] ~ main .stack {
+    color: #9edac8;
   }
   #production .closing {
     margin-top: 0.24em;

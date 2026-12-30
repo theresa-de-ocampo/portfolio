@@ -22,12 +22,14 @@ const sections = [
 const projects = [
   {
     label: '01 / WAKULI',
+    stack: 'Node.js · Azure Service Bus · Mollie',
     title: <>Coffee. On repeat.</>,
     description: 'Subscriptions, payments, and the systems connecting them.',
     closing: 'Four years of building what happens behind the checkout.',
   },
   {
     label: '02 / DOCUMENT AI',
+    stack: 'Python · Docling · Microsoft Foundry',
     title: (
       <>
         There’s a lot buried
@@ -40,6 +42,7 @@ const projects = [
   },
   {
     label: '03 / PRODUCTION ENGINEERING',
+    stack: 'PostgreSQL · Azure · Logical replication',
     title: (
       <>
         Move the database.
@@ -290,7 +293,7 @@ function App() {
       <Header active={active} />
       <main>
         <Home />
-        {projects.map(({ label, title, description, closing }, i) => (
+        {projects.map(({ label, title, description, closing, stack }, i) => (
           <section id={sections[i + 1]} key={label} tabIndex={-1}>
             <div className="copy">
               <p className="label">{label}</p>
@@ -298,6 +301,7 @@ function App() {
               <div className="details">
                 <p>{description}</p>
                 {closing && <p className="closing">{closing}</p>}
+                <p className="stack">{stack}</p>
               </div>
             </div>
           </section>
