@@ -6,7 +6,7 @@ import {
   useState,
   type ReactNode,
 } from 'react'
-import portrait from './assets/profile/portrait.webp'
+import portrait from './assets/profile/studio-portrait.webp'
 import resume from './assets/profile/resume.pdf'
 
 const Studio = lazy(() => import('./Studio'))
@@ -235,8 +235,8 @@ function About() {
       <img
         src={portrait}
         alt="Portrait of Theresa De Ocampo"
-        width="960"
-        height="1344"
+        width="1672"
+        height="941"
         loading="lazy"
       />
     </section>
