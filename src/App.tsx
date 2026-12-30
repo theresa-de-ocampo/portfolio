@@ -96,6 +96,8 @@ function useSection() {
     function update() {
       const height = window.innerHeight
       if (compact.matches) {
+        const exit = Math.max(0, Math.min(1, window.scrollY / (height * 0.3)))
+        document.documentElement.style.setProperty('--home-exit', String(exit))
         const top = about.getBoundingClientRect().top
         const distance = (top - header.offsetHeight) / (height * 0.22)
         const blend = Math.max(0, Math.min(1, distance))
