@@ -1,7 +1,33 @@
 import * as THREE from 'three'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
-import { grain, journal, oak, texture } from './illustrations'
+import { grain, journal, oak, screen, texture } from './illustrations'
+
+// Bakes the furniture into one mesh per material to keep draw calls low.
+function mergeFurniture(room: THREE.Group) {
+  const batches = new Map<string, THREE.Mesh[]>()
+  room.updateMatrixWorld()
+  room.traverse((object) => {
+    if (!(object instanceof THREE.Mesh) || !object.castShadow) return
+    // Indexed and non-indexed geometries cannot share a mesh.
+    const key = object.material.id + '-' + Boolean(object.geometry.index)
+    const batch = batches.get(key)
+    if (batch) batch.push(object)
+    else batches.set(key, [object])
+  })
+  for (const batch of batches.values()) {
+    const merged = new THREE.Mesh(
+      mergeGeometries(
+        batch.map((part) => part.geometry.applyMatrix4(part.matrixWorld)),
+      ),
+      batch[0].material,
+    )
+    merged.castShadow = merged.receiveShadow = true
+    for (const part of batch) part.removeFromParent()
+    room.add(merged)
+  }
+  room.remove(...room.children.filter((child) => child instanceof THREE.Group))
+}
 
 export function buildStudio() {
   const room = new THREE.Group()
@@ -406,11 +432,28 @@ export function buildStudio() {
     box(0.14, 10, 0.13, 0.02, '#151515', x, 3.5, 1.5, windowFrame)
   for (const y of [2.5, 4.3, 6.1])
     box(10, 0.13, 0.12, 0.02, '#151515', -3, y, 1.5, windowFrame)
+  mergeFurniture(room)
+
+  // Several views share a drawing, so repaint only when it changes.
+  let page = 'sketch'
   function setPage(view: number, preview: number, compact: boolean) {
+    let next = 'sketch'
+    if (view === 2) next = compact ? 'sheet' : 'spread'
+    else if (view === 4 && preview >= 0) next = 'preview-' + preview
+    if (next === page) return
+    page = next
     journal(paper.image.getContext('2d')!, view, preview, compact)
     paper.needsUpdate = true
   }
-  return { room, display, setPage }
+  let shown = -1
+  function setScreen(view: number) {
+    const next = view <= 3 ? view : 0
+    if (next === shown) return
+    shown = next
+    screen(display.image.getContext('2d')!, next)
+    display.needsUpdate = true
+  }
+  return { room, setPage, setScreen }
 }
 
 export function disposeStudio(room: THREE.Group) {

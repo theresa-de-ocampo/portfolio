@@ -1,4 +1,5 @@
-@import "tailwindcss";
+/* The site uses its own classes, so skip scanning for utilities. */
+@import "tailwindcss" source(none);
 @font-face {
   font-family: "DM Sans Variable";
   font-weight: 100 1000;
@@ -187,12 +188,8 @@ section .copy .closing {
   letter-spacing: -0.015em;
   text-wrap: balance;
 }
-#lab h2 {
-  font-size: min(6.2vw, 10vh);
-}
 .rows {
   margin-top: 3.5vh;
-  width: 90%;
 }
 .rows a {
   display: grid;
@@ -349,14 +346,6 @@ h3 {
     transparent 100%
   );
 }
-.background[data-view="lab"]::after {
-  background: radial-gradient(
-    ellipse 64% 100% at 0% 50%,
-    #f7f1e9 40%,
-    #f7f1e9f5 59%,
-    transparent 87%
-  );
-}
 .background[data-view="about"]::after {
   background: #f4e8d9;
 }
@@ -480,7 +469,6 @@ h3 {
   #document .copy {
     width: min(30vw, 54vh);
     margin-left: max(18vw, 50vw - 55vh);
-    padding-inline: 0;
   }
   #document h2 {
     font-size: min(3.37vw, 6vh);
@@ -567,9 +555,6 @@ h3 {
   }
   #lab .copy {
     width: 40vw;
-  }
-  #lab .rows {
-    width: 100%;
   }
   #lab h2 {
     font-size: min(5.4vw, 9.5vh);
@@ -820,7 +805,6 @@ h3 {
     max-width: 32em;
   }
   .rows {
-    width: 100%;
     margin-top: 2vh;
   }
   .rows a {
@@ -831,12 +815,10 @@ h3 {
   section#lab {
     padding-top: 30svh;
     padding-bottom: 4svh;
+    isolation: isolate;
   }
   #lab h2 {
     margin-block: 0.3em;
-  }
-  #lab .rows {
-    margin-top: 2vh;
   }
   #lab .rows a:focus-visible {
     outline-color: #a5decf;
@@ -849,9 +831,6 @@ h3 {
     + header
     a:focus-visible {
     outline-color: #a5decf;
-  }
-  section#lab {
-    isolation: isolate;
   }
   #lab::before {
     content: "";
