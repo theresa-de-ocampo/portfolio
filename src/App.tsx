@@ -101,9 +101,14 @@ function useSection() {
         const blend = Math.max(0, Math.min(1, distance))
         about.style.setProperty('--lab-blend', String(blend))
       }
-      const index = elements.findLastIndex(
-        (element) => element.getBoundingClientRect().top <= height * 0.45,
-      )
+      const index = elements.findLastIndex((element) => {
+        // Start the coffee close-up once Home has cleared the header.
+        const threshold =
+          compact.matches && element.id === 'work'
+            ? header.offsetHeight + 1
+            : height * 0.45
+        return element.getBoundingClientRect().top <= threshold
+      })
       setActive(Math.max(0, index))
     }
     update()

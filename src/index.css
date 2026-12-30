@@ -654,8 +654,16 @@ h3 {
   .background::after {
     background: none;
   }
-  .background[data-view='home']::after {
-    background: linear-gradient(transparent 39%, #f6eee2b3 49%, #f6eee2 58%);
+  .background[data-view='home'] ~ main #home {
+    background: linear-gradient(
+      transparent 29%,
+      #f6eee2ee 44%,
+      #f6eee2 57% 85%,
+      transparent
+    );
+  }
+  .background[data-view='home'] ~ main #work {
+    background: linear-gradient(transparent 12%, #f6eee2ed 38%, #f6eee2 50%);
   }
   .background[data-view='work']::after {
     background: linear-gradient(transparent 29%, #281a1266 45%, #241c17f5 71%);
@@ -751,13 +759,16 @@ h3 {
     background: linear-gradient(transparent, #241a13b8);
     z-index: 1;
   }
-  :is(#work, #production, #lab) .copy {
+  .background:not([data-view='home']) ~ main #work .copy,
+  :is(#production, #lab) .copy {
     color: var(--color-ivory);
   }
-  :is(#work, #production, #lab) :is(h2, h3) {
+  .background:not([data-view='home']) ~ main #work h2,
+  :is(#production, #lab) :is(h2, h3) {
     color: inherit;
   }
-  :is(#work, #production, #lab) :is(.label, .stack) {
+  .background:not([data-view='home']) ~ main #work :is(.label, .stack),
+  :is(#production, #lab) :is(.label, .stack) {
     color: #a5decf;
   }
   :is(#work, #production, #lab) a:hover {
@@ -897,6 +908,14 @@ h3 {
 @media (max-width: 760px) and (max-height: 740px) {
   #home {
     padding-block: 27svh 9svh;
+  }
+  .background[data-view='home'] ~ main #home {
+    background: linear-gradient(
+      transparent 22%,
+      #f6eee2ee 36%,
+      #f6eee2 50% 85%,
+      transparent
+    );
   }
   #home .copy {
     padding-top: 0;

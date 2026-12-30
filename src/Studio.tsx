@@ -32,6 +32,9 @@ const compactShots = [
   shots[0],
 ]
 
+// The mobile approach passes over the notebook before the Wakuli close-up.
+const deskPass = [-0.45, 0.1, 0.65, 0.55, 2.15, 2.25, 0.52, 0.5, 0.23]
+
 function setStaticShadows(gl: WebGLRenderer) {
   gl.shadowMap.autoUpdate = false
   gl.shadowMap.needsUpdate = true
@@ -54,12 +57,22 @@ function moveCamera(
   const mobile = width / height <= 1.2 || width <= 760
   const target = (mobile ? compactShots : shots)[view]
   const aspect = width / height
+  const approach =
+    mobile && view === 0 && !reduced
+      ? MathUtils.smoothstep(window.scrollY / height, 0.06, 0.68)
+      : 0
   let moving = false
   for (let i = 0; i < pose.length; i++) {
+    const destination = MathUtils.lerp(target[i], deskPass[i], approach)
     const next = reduced
-      ? target[i]
-      : MathUtils.damp(pose[i], target[i], 6, Math.min(delta, 0.05))
-    if (Math.abs(next - target[i]) > 0.001) moving = true
+      ? destination
+      : MathUtils.damp(
+          pose[i],
+          destination,
+          mobile ? 7 : 6,
+          Math.min(delta, 0.05),
+        )
+    if (Math.abs(next - destination) > 0.001) moving = true
     pose[i] = next
   }
   const [x, y, z, dx, dy, dz, u, v, roll] = pose
@@ -106,6 +119,15 @@ function Room({ view, preview }: Props) {
       disposeStudio(studio.room)
     }
   }, [gl, studio, motion, invalidate])
+
+  useEffect(() => {
+    if (!compact || view !== 0) return
+    const followScroll = () => {
+      if (!motion.matches) invalidate()
+    }
+    window.addEventListener('scroll', followScroll, { passive: true })
+    return () => window.removeEventListener('scroll', followScroll)
+  }, [compact, view, motion, invalidate])
 
   useLayoutEffect(() => {
     paintDisplay(studio.display, view)
