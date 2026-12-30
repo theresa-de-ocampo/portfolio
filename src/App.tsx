@@ -93,7 +93,7 @@ function useSection() {
     const initial = elements.find(
       (element) => '#' + element.id === location.hash,
     )
-    initial?.scrollIntoView()
+    initial?.scrollIntoView({ behavior: 'instant' })
     const about = document.getElementById('about')!
     const work = document.getElementById('work')!
     const notebook = document.getElementById('document')!

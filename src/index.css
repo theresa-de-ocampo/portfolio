@@ -802,7 +802,8 @@ h3 {
       [data-view="lab"]
     )
     + header {
-    background: linear-gradient(#1c2423ed, #1c2423aa 72%, transparent);
+    --dark-header: linear-gradient(#1c2423ed, #1c2423aa 72%, transparent);
+    background: var(--dark-header);
     color: var(--color-ivory);
   }
   .background:is(
@@ -870,6 +871,31 @@ h3 {
   }
   #about .portrait {
     background: #f4e8d9;
+  }
+  /* Cover the end of Lab with the same solid color as the About wall. */
+  .background[data-view="about"] + header {
+    background: #f4e8d9;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :root:has(:is(#lab, #about):target) {
+      scroll-behavior: smooth;
+    }
+    /* Fade the dark gradient independently of the solid wall color. */
+    header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: var(--dark-header);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .background:is([data-view="work"], [data-view="production"], [data-view="lab"]) + header {
+      background: transparent;
+    }
+    .background:is([data-view="work"], [data-view="production"], [data-view="lab"]) + header::before {
+      opacity: 1;
+    }
   }
   .background:is([data-view="lab"], [data-view="about"])
     ~ main
@@ -971,14 +997,10 @@ h3 {
 }
 @media (max-width: 560px) {
   /* Soften scrolling copy without covering the studio with a solid bar. */
-  header {
+  .background:not([data-view="about"]) + header {
     -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
     mask-image: linear-gradient(black 78%, transparent);
-  }
-  .background[data-view="about"] + header {
-    background: linear-gradient(#f4efe6, #f4efe6f5 55%, #f4e8d9);
-    mask-image: none;
   }
   #contact {
     padding-top: 3svh;
