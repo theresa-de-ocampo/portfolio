@@ -6,7 +6,8 @@ import {
   useState,
   type ReactNode,
 } from 'react'
-import portrait from './assets/profile/studio-portrait.webp'
+import studio from './assets/profile/studio-wall.webp'
+import portrait from './assets/profile/portrait.jpg'
 import resume from './assets/profile/resume.pdf'
 
 const Studio = lazy(() => import('./Studio'))
@@ -232,13 +233,17 @@ function About() {
           cook.
         </p>
       </div>
-      <img
-        src={portrait}
-        alt="Portrait of Theresa De Ocampo"
-        width="1672"
-        height="941"
-        loading="lazy"
-      />
+      <div className="portrait">
+        <img src={studio} alt="" width="1672" height="941" loading="lazy" />
+        <img
+          className="original"
+          src={portrait}
+          alt="Portrait of Theresa De Ocampo"
+          width="3359"
+          height="4703"
+          loading="lazy"
+        />
+      </div>
     </section>
   )
 }
