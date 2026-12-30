@@ -222,9 +222,46 @@ h3 {
   max-width: 38em;
   width: 47%;
 }
-#about .introduction + p,
-#about p + p {
+#about h2 {
+  margin: 0.32em 0 0.12em;
+}
+#about .nickname {
+  color: var(--color-teal);
+  font-size: 1.03em;
+  letter-spacing: -0.015em;
+}
+.nickname span {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: #38665f70;
+  text-underline-offset: 0.22em;
+}
+#about .lead {
+  max-width: 29em;
+  margin: 1.18em 0 0;
+  font-size: 1.26em;
+  font-weight: 550;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+#about .copy > p {
   margin-top: 1em;
+  font-size: clamp(16px, 1.28vw, 22px);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+#about .copy .personal {
+  margin-top: 1.35em;
+  padding-top: 1em;
+  border-top: 1px solid #38665f40;
+}
+.personal span {
+  display: block;
+  color: var(--color-teal);
+  font-size: 0.85em;
+  font-weight: 650;
+  margin-bottom: 0.2em;
 }
 #about .portrait {
   position: absolute;
@@ -674,15 +711,15 @@ h3 {
   #about .introduction {
     padding-top: calc(var(--portrait-size) + var(--portrait-inset) + 1.5em);
     text-align: center;
-    margin-bottom: 1.75em;
+    margin-bottom: 1.6em;
   }
-  #about h2 {
-    margin: 0.3em 0 0.4em;
-  }
-  #about .introduction p:last-child {
-    max-width: 32em;
+  #about .lead {
+    max-width: 29em;
     margin-inline: auto;
-    text-wrap: balance;
+    font-size: 1.15em;
+  }
+  #about .copy > p {
+    font-size: 1em;
   }
   .portrait img:first-child {
     object-position: 0 0;

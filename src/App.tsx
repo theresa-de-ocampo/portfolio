@@ -214,7 +214,10 @@ function About() {
         <div className="introduction">
           <p className="label">About</p>
           <h2>Hi, I’m Theresa.</h2>
-          <p>
+          <p className="nickname">
+            You can call me <span>Teriz</span>, too.
+          </p>
+          <p className="lead">
             I like understanding how things work—and figuring out how to make
             them useful.
           </p>
@@ -230,9 +233,9 @@ function About() {
           behind it, and the conversations that turn an idea into something
           buildable.
         </p>
-        <p>
-          Outside the editor: badminton, jogging, and aspiring to be a better
-          cook.
+        <p className="personal">
+          <span>Outside the editor</span>
+          Badminton, jogging, and hanging out with my dog.
         </p>
       </div>
       <div className="portrait">
