@@ -29,8 +29,7 @@ const compactShots = [
   [-1.18, 0.14, 0.81, 0, 1.54, 0.001, 0.5, 0.55, 1.71],
   [1.18, 1.49, -0.525, 0, 0, 2.53, 0.5, 0.42, 0],
   [-1.18, 0.14, 0.81, -0.95, 1.64, 2.45, 0.53, 0.36, -0.1],
-  shots[5],
-  [0.5, 0.63, -0.58, -2.2, 1.7, 9.4, 0.49, 0.74, 0],
+  shots[0],
 ]
 
 function setStaticShadows(gl: WebGLRenderer) {
@@ -53,7 +52,7 @@ function moveCamera(
   delta: number,
 ) {
   const mobile = width / height <= 1.2 || width <= 760
-  const target = mobile ? compactShots[view] : shots[view]
+  const target = (mobile ? compactShots : shots)[view]
   const aspect = width / height
   let moving = false
   for (let i = 0; i < pose.length; i++) {
@@ -69,7 +68,8 @@ function moveCamera(
   camera.lookAt(focus)
   camera.rotateZ(roll)
   if (camera instanceof PerspectiveCamera) {
-    const compactScale = Math.max(0.32 / aspect, 0.39)
+    const compactScale =
+      target === shots[0] ? 0.32 / aspect : Math.max(0.32 / aspect, 0.39)
     camera.fov = mobile
       ? MathUtils.radToDeg(2 * Math.atan(compactScale))
       : MathUtils.radToDeg(2 * Math.atan(0.285 * Math.max(1, 1.66 / aspect)))
@@ -92,7 +92,9 @@ function Room({ view, preview }: Props) {
     window.matchMedia('(prefers-reduced-motion: reduce)'),
   )
   const compact = size.width / size.height <= 1.2 || size.width <= 760
-  const [pose] = useState(() => (compact ? compactShots : shots)[view].slice())
+  // On mobile, the About portrait covers the closing view.
+  const shot = compact ? Math.min(view, compactShots.length - 1) : view
+  const [pose] = useState(() => (compact ? compactShots : shots)[shot].slice())
   useEffect(() => {
     setStaticShadows(gl)
     motion.addEventListener('change', invalidateFrame)
@@ -119,7 +121,7 @@ function Room({ view, preview }: Props) {
     const moving = moveCamera(
       camera,
       pose,
-      view,
+      shot,
       size.width,
       size.height,
       motion.matches,

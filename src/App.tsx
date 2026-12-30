@@ -88,10 +88,21 @@ function useSection() {
       (element) => '#' + element.id === location.hash,
     )
     initial?.scrollIntoView()
+    const about = document.getElementById('about')!
+    const header = document.querySelector('header')!
+    const compact = window.matchMedia(
+      '(max-aspect-ratio: 6/5), (max-width: 760px)',
+    )
     function update() {
+      const height = window.innerHeight
+      if (compact.matches) {
+        const top = about.getBoundingClientRect().top
+        const distance = (top - header.offsetHeight) / (height * 0.22)
+        const blend = Math.max(0, Math.min(1, distance))
+        about.style.setProperty('--lab-blend', String(blend))
+      }
       const index = elements.findLastIndex(
-        (element) =>
-          element.getBoundingClientRect().top <= window.innerHeight * 0.45,
+        (element) => element.getBoundingClientRect().top <= height * 0.45,
       )
       setActive(Math.max(0, index))
     }

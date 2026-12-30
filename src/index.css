@@ -317,6 +317,14 @@ h3 {
 #contact .name {
   margin-bottom: 0.55em;
 }
+@media (prefers-reduced-motion: no-preference) {
+  header,
+  nav a {
+    transition:
+      color 0.35s ease,
+      background-color 0.35s ease;
+  }
+}
 
 .background {
   position: fixed;
@@ -664,13 +672,15 @@ h3 {
     );
   }
   .background[data-view='lab']::after {
-    background: linear-gradient(transparent 26%, #16252294 39%, #162522f5 66%);
+    background: linear-gradient(transparent 26%, #16252266 46%, #162522e0 80%);
   }
-  .background[data-view='contact']::after {
-    background: linear-gradient(#f8f1e8db 0%, #f8f1e8ae 33%, transparent 58%);
-  }
-  .background[data-view='about']::after {
-    background: #f4e8d9;
+  .background:is([data-view='about'], [data-view='contact'])::after {
+    background: linear-gradient(
+      #f7f1e9 0%,
+      #f7f1e9f5 44%,
+      #f7f1e9c2 58%,
+      transparent 76%
+    );
   }
   .fallback {
     top: 50%;
@@ -727,16 +737,14 @@ h3 {
     font-size: max(13px, 0.78em);
   }
   #contact {
-    padding-block: 8svh 42svh;
-  }
-  #contact .actions {
-    margin-top: 0.75em;
+    scroll-margin-top: calc(-1 * var(--header));
+    padding-bottom: 39svh;
   }
   #contact .edge {
     color: white;
     text-shadow: 0 1px 5px #211508;
   }
-  .background[data-view='contact']::before {
+  .background:is([data-view='about'], [data-view='contact'])::before {
     content: '';
     position: absolute;
     inset: 86% 0 0;
@@ -820,12 +828,35 @@ h3 {
     a:focus-visible {
     outline-color: #a5decf;
   }
+  section#lab {
+    isolation: isolate;
+  }
+  #lab::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(transparent 25%, #1625228c 46%, #162522 86%);
+  }
   section#about {
-    background: #f4e8d9;
     justify-content: center;
     --portrait-size: clamp(140px, 42vw, 210px);
     --portrait-inset: clamp(20px, 6vw, 40px);
     padding-block: 0 6vh;
+  }
+  #about .portrait {
+    background: #f4e8d9;
+  }
+  .background:is([data-view='lab'], [data-view='about'])
+    ~ main
+    #about
+    .portrait::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: clamp(90px, 19svh, 170px);
+    background: linear-gradient(#162522, #16252280 36%, transparent);
+    opacity: var(--lab-blend, 0);
   }
   #about .copy {
     width: 100%;
@@ -886,9 +917,6 @@ h3 {
   #lab .rows a {
     padding-block: 0.8vh;
   }
-  #contact {
-    padding-block: 5svh 35svh;
-  }
 }
 @media (max-width: 560px) {
   :root {
@@ -898,6 +926,9 @@ h3 {
     flex-direction: column;
     justify-content: center;
     background: #f6f0eaf7;
+  }
+  #contact {
+    padding-top: 3svh;
   }
   .brand {
     min-height: 38px;
