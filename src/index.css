@@ -947,36 +947,16 @@ h3 {
   }
 }
 @media (max-width: 560px) {
-  :root {
-    --header: 92px;
-  }
-  header {
-    flex-direction: column;
-    justify-content: center;
-    background: #f6f0eaf7;
+  .background[data-view="about"] + header {
+    background: linear-gradient(#f4efe6ed, #f4efe6c9 50%, #f4e8d9);
   }
   #contact {
     padding-top: 3svh;
   }
   .brand {
-    min-height: 38px;
     font-size: 22px;
   }
-  nav {
-    width: 100%;
-    justify-content: space-between;
-    gap: 0;
-  }
   .resume {
-    padding-inline: 0.85em;
-    min-height: 32px;
-  }
-  .background:is(
-      [data-view="work"],
-      [data-view="production"],
-      [data-view="lab"]
-    )
-    + header {
-    background: #1c2423f5;
+    display: none;
   }
 }
