@@ -112,6 +112,28 @@ main {
 .copy {
   width: 46vw;
 }
+#work .copy {
+  opacity: var(--coffee-opacity, 1);
+}
+#document .copy {
+  opacity: var(--pdf-opacity, 1);
+  --page-lift: -37vh;
+}
+@supports (animation-timeline: view()) and (animation-range: entry-crossing 47% entry-crossing 100%) {
+  #document {
+    view-timeline-name: --notebook;
+    view-timeline-inset: 0;
+  }
+  #document .copy {
+    animation: page-entry 1s cubic-bezier(0.33, 0.33, 0.9, 1) both;
+    animation-timeline: --notebook;
+    animation-range: entry-crossing 47% entry-crossing 100%;
+  }
+  @keyframes page-entry {
+    from { transform: translateY(var(--page-lift)); }
+    to { transform: translateY(0); }
+  }
+}
 .label {
   font-size: clamp(12px, 1.13vw, 18px);
   font-weight: 750;
@@ -725,6 +747,7 @@ h3 {
     padding-block: 16svh 38svh;
   }
   #document .copy {
+    --page-lift: -39svh;
     width: min(74vw, 32em);
     margin-inline: auto;
   }

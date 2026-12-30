@@ -95,15 +95,24 @@ function useSection() {
     )
     initial?.scrollIntoView()
     const about = document.getElementById('about')!
+    const work = document.getElementById('work')!
+    const notebook = document.getElementById('document')!
     const header = document.querySelector('header')!
     const root = document.documentElement
+    const nativeScroll =
+      CSS.supports('animation-timeline: view()') &&
+      CSS.supports('animation-range: entry-crossing 47% entry-crossing 100%')
     const compact = window.matchMedia(
       '(max-aspect-ratio: 6/5), (max-width: 760px)',
     )
     function update() {
       const height = window.innerHeight
       const headerHeight = compact.matches ? header.offsetHeight : 0
+      // Clear the coffee copy before the notebook fills the frame.
+      const notebookTop = notebook.getBoundingClientRect().top / height
+      const handoff = 0.53
       const index = elements.findLastIndex((element) => {
+        if (element === notebook) return notebookTop <= handoff
         // Start the coffee close-up once Home has cleared the header.
         const threshold =
           compact.matches && element.id === 'work'
@@ -111,10 +120,16 @@ function useSection() {
             : height * 0.45
         return element.getBoundingClientRect().top <= threshold
       })
+      const distance = compact.matches
+        ? about.getBoundingClientRect().top - headerHeight
+        : 0
       setActive(Math.max(0, index))
+      setProgress(work, '--coffee-opacity', (notebookTop - handoff) / 0.29)
+      // Older browsers keep the copy in normal flow and reveal it later.
+      const reveal = nativeScroll ? handoff : 0.14
+      const fadeDistance = nativeScroll ? 0.23 : 0.14
+      setProgress(notebook, '--pdf-opacity', (reveal - notebookTop) / fadeDistance)
       if (!compact.matches) return
-      // Measure before writing styles, so scrolling never forces a reflow.
-      const distance = about.getBoundingClientRect().top - headerHeight
       setProgress(root, '--home-exit', window.scrollY / (height * 0.3))
       setProgress(about, '--lab-blend', distance / (height * 0.22))
     }
