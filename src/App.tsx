@@ -211,12 +211,14 @@ function About() {
   return (
     <section id="about" tabIndex={-1}>
       <div className="copy">
-        <p className="label">About</p>
-        <h2>Hi, I’m Theresa.</h2>
-        <p>
-          I like understanding how things work—and figuring out how to make them
-          useful.
-        </p>
+        <div className="introduction">
+          <p className="label">About</p>
+          <h2>Hi, I’m Theresa.</h2>
+          <p>
+            I like understanding how things work—and figuring out how to make
+            them useful.
+          </p>
+        </div>
         <p>
           I graduated as batch valedictorian from the Polytechnic University of
           the Philippines in 2022. Since then, I’ve been building web products,
