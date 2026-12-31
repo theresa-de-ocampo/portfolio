@@ -6,9 +6,9 @@ import {
   useState,
   type ReactNode
 } from "react";
-import studio from "./assets/profile/studio-wall.webp";
-import portrait from "./assets/profile/portrait.png";
-import resume from "./assets/profile/resume.pdf";
+import studio from "./assets/images/studio-wall.webp";
+import portrait from "./assets/images/portrait.png";
+import resume from "./assets/documents/resume.pdf";
 
 const Studio = lazy(() => import("./Studio"));
 const sections = [
