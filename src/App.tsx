@@ -4,33 +4,33 @@ import {
   Suspense,
   useLayoutEffect,
   useState,
-  type ReactNode,
-} from 'react'
-import studio from './assets/profile/studio-wall.webp'
-import portrait from './assets/profile/portrait.jpg'
-import resume from './assets/profile/resume.pdf'
+  type ReactNode
+} from "react";
+import studio from "./assets/profile/studio-wall.webp";
+import portrait from "./assets/profile/portrait.png";
+import resume from "./assets/profile/resume.pdf";
 
-const Studio = lazy(() => import('./Studio'))
+const Studio = lazy(() => import("./Studio"));
 const sections = [
-  'home',
-  'work',
-  'document',
-  'production',
-  'lab',
-  'about',
-  'contact',
-]
+  "home",
+  "work",
+  "document",
+  "production",
+  "lab",
+  "about",
+  "contact"
+];
 const projects = [
   {
-    label: '01 / WAKULI',
-    stack: 'Node.js · Azure Service Bus · Mollie',
+    label: "01 / WAKULI",
+    stack: "Node.js · Azure Service Bus · Mollie",
     title: <>Coffee. On repeat.</>,
-    description: 'Subscriptions, payments, and the systems connecting them.',
-    closing: 'Four years of building what happens behind the checkout.',
+    description: "Subscriptions, payments, and the systems connecting them.",
+    closing: "Four years of building what happens behind the checkout."
   },
   {
-    label: '02 / DOCUMENT AI',
-    stack: 'Python · Docling · Microsoft Foundry',
+    label: "02 / DOCUMENT AI",
+    stack: "Python · Docling · Microsoft Foundry",
     title: (
       <>
         There’s a lot buried
@@ -39,11 +39,11 @@ const projects = [
       </>
     ),
     description:
-      'Making technical reports searchable—and generating 1,000+ synthetic reports to help evaluate retrieval.',
+      "Making technical reports searchable—and generating 1,000+ synthetic reports to help evaluate retrieval."
   },
   {
-    label: '03 / PRODUCTION ENGINEERING',
-    stack: 'PostgreSQL · Azure · Logical replication',
+    label: "03 / PRODUCTION ENGINEERING",
+    stack: "PostgreSQL · Azure · Logical replication",
     title: (
       <>
         Move the database.
@@ -51,113 +51,117 @@ const projects = [
         Keep every record.
       </>
     ),
-    description: 'PostgreSQL 13 → 17.',
-    closing: 'Zero data loss. Minimal downtime.',
-  },
-]
+    description: "PostgreSQL 13 → 17.",
+    closing: "Zero data loss. Minimal downtime."
+  }
+];
 const lab = [
   [
-    'Gift Genie',
-    'A little help for the hard-to-buy-for.',
-    'ai-learning-lab/tree/main/projects/gift-genie',
+    "Gift Genie",
+    "A little help for the hard-to-buy-for.",
+    "ai-learning-lab/tree/main/projects/gift-genie"
   ],
-  ['PDF Merger', 'Merge the files. Skip the upload.', 'pdf-merger'],
+  ["PDF Merger", "Merge the files. Skip the upload.", "pdf-merger"],
   [
-    'Context experiments',
-    'What should an AI remember—and what can it let go?',
-    'ai-learning-lab/tree/main/scrims/06-context-engineering',
-  ],
-]
-const github = 'https://github.com/theresa-de-ocampo/'
+    "Context experiments",
+    "What should an AI remember—and what can it let go?",
+    "ai-learning-lab/tree/main/scrims/06-context-engineering"
+  ]
+];
+const github = "https://github.com/theresa-de-ocampo/";
 
 class SceneBoundary extends Component<{ children: ReactNode }> {
-  state = { failed: false }
+  state = { failed: false };
   static getDerivedStateFromError() {
-    return { failed: true }
+    return { failed: true };
   }
   render() {
-    return this.state.failed ? null : this.props.children
+    return this.state.failed ? null : this.props.children;
   }
 }
 
 function setProgress(element: HTMLElement, name: string, progress: number) {
-  const value = String(Math.max(0, Math.min(1, progress)))
+  const value = String(Math.max(0, Math.min(1, progress)));
   if (element.style.getPropertyValue(name) !== value)
-    element.style.setProperty(name, value)
+    element.style.setProperty(name, value);
 }
 
 function useSection() {
-  const [active, setActive] = useState(0)
+  const [active, setActive] = useState(0);
   useLayoutEffect(() => {
-    const elements = sections.map((id) => document.getElementById(id)!)
+    const elements = sections.map((id) => document.getElementById(id)!);
     const initial = elements.find(
-      (element) => '#' + element.id === location.hash,
-    )
-    initial?.scrollIntoView({ behavior: 'instant' })
-    const about = document.getElementById('about')!
-    const work = document.getElementById('work')!
-    const notebook = document.getElementById('document')!
-    const header = document.querySelector('header')!
-    const root = document.documentElement
+      (element) => "#" + element.id === location.hash
+    );
+    initial?.scrollIntoView({ behavior: "instant" });
+    const about = document.getElementById("about")!;
+    const work = document.getElementById("work")!;
+    const notebook = document.getElementById("document")!;
+    const header = document.querySelector("header")!;
+    const root = document.documentElement;
     const nativeScroll =
-      CSS.supports('animation-timeline: view()') &&
-      CSS.supports('animation-range: entry-crossing 47% entry-crossing 100%')
+      CSS.supports("animation-timeline: view()") &&
+      CSS.supports("animation-range: entry-crossing 47% entry-crossing 100%");
     const compact = window.matchMedia(
-      '(max-aspect-ratio: 6/5), (max-width: 760px)',
-    )
+      "(max-aspect-ratio: 6/5), (max-width: 760px)"
+    );
     function update() {
-      const height = window.innerHeight
-      const headerHeight = compact.matches ? header.offsetHeight : 0
+      const height = window.innerHeight;
+      const headerHeight = compact.matches ? header.offsetHeight : 0;
       // Clear the coffee copy before the notebook fills the frame.
-      const notebookTop = notebook.getBoundingClientRect().top / height
-      const handoff = 0.53
+      const notebookTop = notebook.getBoundingClientRect().top / height;
+      const handoff = 0.53;
       const index = elements.findLastIndex((element) => {
-        if (element === notebook) return notebookTop <= handoff
+        if (element === notebook) return notebookTop <= handoff;
         // Start the coffee close-up once Home has cleared the header.
         const threshold =
-          compact.matches && element.id === 'work'
+          compact.matches && element.id === "work"
             ? headerHeight + 1
-            : height * 0.45
-        return element.getBoundingClientRect().top <= threshold
-      })
+            : height * 0.45;
+        return element.getBoundingClientRect().top <= threshold;
+      });
       const distance = compact.matches
         ? about.getBoundingClientRect().top - headerHeight
-        : 0
-      setActive(Math.max(0, index))
-      setProgress(work, '--coffee-opacity', (notebookTop - handoff) / 0.29)
+        : 0;
+      setActive(Math.max(0, index));
+      setProgress(work, "--coffee-opacity", (notebookTop - handoff) / 0.29);
       // Older browsers keep the copy in normal flow and reveal it later.
-      const reveal = nativeScroll ? handoff : 0.14
-      const fadeDistance = nativeScroll ? 0.23 : 0.14
-      setProgress(notebook, '--pdf-opacity', (reveal - notebookTop) / fadeDistance)
-      if (!compact.matches) return
-      setProgress(root, '--home-exit', window.scrollY / (height * 0.3))
-      setProgress(about, '--lab-blend', distance / (height * 0.22))
+      const reveal = nativeScroll ? handoff : 0.14;
+      const fadeDistance = nativeScroll ? 0.23 : 0.14;
+      setProgress(
+        notebook,
+        "--pdf-opacity",
+        (reveal - notebookTop) / fadeDistance
+      );
+      if (!compact.matches) return;
+      setProgress(root, "--home-exit", window.scrollY / (height * 0.3));
+      setProgress(about, "--lab-blend", distance / (height * 0.22));
     }
-    update()
-    window.addEventListener('scroll', update, { passive: true })
-    window.addEventListener('resize', update)
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
     return () => {
-      window.removeEventListener('scroll', update)
-      window.removeEventListener('resize', update)
-    }
-  }, [])
-  return active
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+  return active;
 }
 
 function Header({ active }: { active: number }) {
-  const current = active >= 1 && active <= 3 ? 'work' : sections[active]
+  const current = active >= 1 && active <= 3 ? "work" : sections[active];
   return (
     <header>
       <a href="#home" className="brand" aria-label="Theresa, home">
         theresa.
       </a>
       <nav aria-label="Main">
-        {['Work', 'Lab', 'About', 'Contact'].map((label) => (
+        {["Work", "Lab", "About", "Contact"].map((label) => (
           <a
             key={label}
-            href={'#' + label.toLowerCase()}
+            href={"#" + label.toLowerCase()}
             aria-current={
-              current === label.toLowerCase() ? 'location' : undefined
+              current === label.toLowerCase() ? "location" : undefined
             }
           >
             {label}
@@ -172,7 +176,7 @@ function Header({ active }: { active: number }) {
         </a>
       </nav>
     </header>
-  )
+  );
 }
 
 function Home() {
@@ -205,7 +209,7 @@ function Home() {
         </a>
       </div>
     </section>
-  )
+  );
 }
 
 function Lab({ preview }: { preview: (index: number) => void }) {
@@ -242,7 +246,7 @@ function Lab({ preview }: { preview: (index: number) => void }) {
         </div>
       </div>
     </section>
-  )
+  );
 }
 
 function About() {
@@ -278,17 +282,18 @@ function About() {
       </div>
       <div className="portrait">
         <img src={studio} alt="" width="1672" height="941" loading="lazy" />
-        <img
-          className="original"
-          src={portrait}
-          alt="Portrait of Theresa De Ocampo"
-          width="3359"
-          height="4703"
-          loading="lazy"
-        />
+        <div className="original">
+          <img
+            src={portrait}
+            alt="Portrait of Theresa De Ocampo"
+            width="600"
+            height="976"
+            loading="lazy"
+          />
+        </div>
       </div>
     </section>
-  )
+  );
 }
 
 function Contact() {
@@ -313,12 +318,12 @@ function Contact() {
         Theresa De Ocampo · {new Date().getFullYear()}
       </footer>
     </section>
-  )
+  );
 }
 
 function App() {
-  const active = useSection()
-  const [preview, setPreview] = useState(-1)
+  const active = useSection();
+  const [preview, setPreview] = useState(-1);
   return (
     <>
       <div
@@ -359,6 +364,6 @@ function App() {
         <Contact />
       </main>
     </>
-  )
+  );
 }
-export default App
+export default App;
