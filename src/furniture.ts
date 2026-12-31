@@ -136,11 +136,21 @@ export function buildStudio() {
     room.add(object)
   }
   const black = '#292826'
-  const backdrop = mesh(new THREE.PlaneGeometry(22, 16), wall, 0, 2, -1.6)
+  const floorY = -3.15
+  const backdrop = mesh(
+    mergeGeometries([
+      new THREE.PlaneGeometry(22, 16).translate(0, 2, -1.6),
+      new THREE.PlaneGeometry(22, 12).rotateX(-Math.PI / 2).translate(0, floorY, 4.4),
+    ]),
+    wall,
+    0,
+    0,
+    0,
+  )
   backdrop.castShadow = false
   box(7.6, 0.25, 2.65, 0.045, wood, 1.34, -0.125, 0.13)
   for (const x of [-2.1, 4.6])
-    for (const z of [-0.83, 1.05]) cylinder(0.103, 0.082, 3, wood, x, -1.65, z)
+    for (const z of [-0.83, 1.05]) cylinder(0.103, 0.082, 3, wood, x, floorY + 1.5, z)
 
   // Display and stand
   shadow(1.18, -0.55, 2.7, 1.35)
@@ -378,9 +388,16 @@ export function buildStudio() {
   const chair = group(0.53, 0, 2.08)
   chair.rotation.y = 0.13
   box(2.32, 0.27, 0.18, 0.086, wood, 0, 0.29, 0.27, chair)
-  for (const x of [-1.04, 1.04])
-    cylinder(0.085, 0.094, 1.5, wood, x, -0.55, 0.27, chair)
-  box(2.24, 0.18, 1.65, 0.085, wood, 0, -0.92, -0.42, chair)
+  const seatY = -1.35
+  box(2.24, 0.18, 1.65, 0.085, wood, 0, seatY, -0.42, chair)
+  // The rear legs continue through the seat to support the backrest.
+  for (const x of [-1.02, 1.02]) {
+    for (const z of [-1.1, 0.27]) {
+      const top = z > 0 ? 0.29 : seatY
+      const leg = new THREE.CylinderGeometry(0.085, 0.064, top - floorY, 16)
+      mesh(leg, wood, x, (top + floorY) / 2, z, chair)
+    }
+  }
   const holder = group(3.03, 0, -0.64)
   cylinder(0.17, 0.16, 0.47, ceramic, 0, 0.235, 0, holder)
   for (let i = 0; i < 3; i++)
