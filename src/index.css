@@ -301,20 +301,19 @@ h3 {
   container-type: size;
   --scene-width: max(100cqw, 177.68cqh);
   --scene-height: max(100cqh, 56.28cqw);
-  /* The transparent cutout spans 76% of the original photo's width. */
-  --photo-width: calc(var(--scene-width) * 0.25);
+  --photo-width: calc(var(--scene-width) * 0.2455);
   --photo-right: calc(
-    var(--scene-width) * 0.13 + (100cqw - var(--scene-width)) * var(--crop-x)
+    var(--scene-width) * 0.1314 + (100cqw - var(--scene-width)) * var(--crop-x)
   );
   --photo-top: calc(
-    var(--scene-height) * 0.261 + (100cqh - var(--scene-height)) * var(--crop-y)
+    var(--scene-height) * 0.264 + (100cqh - var(--scene-height)) * var(--crop-y)
   );
 }
 .portrait .original {
   position: absolute;
   width: var(--photo-width);
   right: var(--photo-right);
-  top: max(var(--photo-top), calc(100% - var(--photo-width) * 976 / 600));
+  top: max(var(--photo-top), calc(100% - var(--photo-width) * 1580 / 960));
   z-index: 1;
 }
 .portrait .original img {
@@ -893,9 +892,9 @@ h3 {
   }
   .portrait .original img {
     position: absolute;
-    width: 76%;
-    left: 15%;
-    top: 3.3%;
+    width: 74.6%;
+    left: 15.9%;
+    top: 3.8%;
   }
   .actions {
     margin-top: 1.4em;

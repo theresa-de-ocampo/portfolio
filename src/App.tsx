@@ -7,7 +7,7 @@ import {
   type ReactNode
 } from "react";
 import studio from "./assets/images/studio-wall.webp";
-import portrait from "./assets/images/portrait.png";
+import portrait from "./assets/images/portrait.webp";
 import resume from "./assets/documents/resume.pdf";
 
 const Studio = lazy(() => import("./Studio"));
@@ -285,8 +285,8 @@ function About() {
           <img
             src={portrait}
             alt="Portrait of Theresa De Ocampo"
-            width="600"
-            height="976"
+            width="960"
+            height="1580"
             loading="lazy"
           />
         </div>
