@@ -104,9 +104,6 @@ main {
 #home,
 #contact {
   min-height: calc(100svh - var(--header));
-}
-#home,
-#contact {
   padding-bottom: max(12vh, 90px);
 }
 .copy {
@@ -285,8 +282,6 @@ h3 {
 #about .portrait {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
   overflow: hidden;
   z-index: -1;
   --crop-x: 0.36;
@@ -345,7 +340,7 @@ h3 {
   background: #e9ddcd;
 }
 .background > div:not(.fallback) {
-  position: absolute !important;
+  position: absolute;
   inset: 0;
 }
 .background::after {
@@ -375,7 +370,6 @@ h3 {
 .fallback span,
 .fallback em {
   position: absolute;
-  display: block;
 }
 .fallback i {
   left: 32%;
@@ -467,9 +461,6 @@ h3 {
   #work h2 {
     font-size: min(5.6vw, 10vh);
   }
-  #work .details {
-    max-width: 36vw;
-  }
   .background[data-view="document"]::after {
     background: radial-gradient(
       ellipse 38% 53% at 29% 55%,
@@ -478,7 +469,7 @@ h3 {
     );
   }
   #document {
-    padding: 8vh 0 0;
+    padding: var(--header) 0 0;
   }
   #document .copy {
     width: min(30vw, 54vh);
@@ -486,10 +477,6 @@ h3 {
   }
   #document h2 {
     font-size: min(3.37vw, 6vh);
-  }
-  #document .details {
-    max-width: 27vw;
-    font-size: min(1.4vw, 2.5vh);
   }
   .background[data-view="production"]::after {
     background: linear-gradient(
@@ -636,10 +623,9 @@ h3 {
   section:not(#home, #contact) {
     scroll-margin-top: 0;
     min-height: calc(100svh - var(--header));
-    padding-top: 5svh;
   }
   section {
-    padding-block: 5svh 36svh;
+    padding-top: 5svh;
     align-items: flex-start;
   }
   .copy {
@@ -649,9 +635,6 @@ h3 {
   h2,
   #lab h2 {
     font-size: clamp(38px, 10.8vw, 76px);
-  }
-  .background::after {
-    background: none;
   }
   .background[data-view="home"]::after {
     background: linear-gradient(transparent 39%, #f6eee2b3 49%, #f6eee2 58%);
@@ -748,12 +731,10 @@ h3 {
     margin-block: 0.35em;
   }
   #document .details {
-    font-size: clamp(15px, 4vw, 21px);
     line-height: 1.36;
   }
   #document .stack {
     margin-top: 0.8em;
-    font-size: max(13px, 0.78em);
   }
   #contact {
     scroll-margin-top: calc(-1 * var(--header));
@@ -797,25 +778,22 @@ h3 {
     --dark-header: linear-gradient(#1c2423ed, #1c2423aa 72%, transparent);
     background: var(--dark-header);
     color: var(--color-ivory);
-  }
-  .background:is(
-      [data-view="work"],
-      [data-view="production"],
-      [data-view="lab"]
-    )
-    + header
     :is(a:hover, a[aria-current]) {
-    color: #a5decf;
-  }
-  .background:is(
-      [data-view="work"],
-      [data-view="production"],
-      [data-view="lab"]
-    )
-    + header
-    nav
-    a[aria-current]::after {
-    background: #a5decf;
+      color: #a5decf;
+    }
+    nav a[aria-current]::after {
+      background: #a5decf;
+    }
+    a:focus-visible {
+      outline-color: #a5decf;
+    }
+    /* Fade the dark gradient independently of the solid wall color. */
+    @media (prefers-reduced-motion: no-preference) {
+      background: transparent;
+      &::before {
+        opacity: 1;
+      }
+    }
   }
   section:is(#work, #document, #production) .details {
     max-width: 32em;
@@ -837,15 +815,6 @@ h3 {
     margin-block: 0.3em;
   }
   #lab .rows a:focus-visible {
-    outline-color: #a5decf;
-  }
-  .background:is(
-      [data-view="work"],
-      [data-view="production"],
-      [data-view="lab"]
-    )
-    + header
-    a:focus-visible {
     outline-color: #a5decf;
   }
   #lab::before {
@@ -872,7 +841,6 @@ h3 {
     :root:has(:is(#lab, #about):target) {
       scroll-behavior: smooth;
     }
-    /* Fade the dark gradient independently of the solid wall color. */
     header::before {
       content: "";
       position: absolute;
@@ -881,12 +849,6 @@ h3 {
       background: var(--dark-header);
       opacity: 0;
       transition: opacity 0.35s ease;
-    }
-    .background:is([data-view="work"], [data-view="production"], [data-view="lab"]) + header {
-      background: transparent;
-    }
-    .background:is([data-view="work"], [data-view="production"], [data-view="lab"]) + header::before {
-      opacity: 1;
     }
   }
   .background:is([data-view="lab"], [data-view="about"])
@@ -902,7 +864,6 @@ h3 {
   }
   #about .copy {
     width: 100%;
-    max-width: 38em;
   }
   #about .introduction {
     padding-top: calc(var(--portrait-size) + var(--portrait-inset) + 1.5em);
@@ -916,7 +877,6 @@ h3 {
     font-size: 1em;
   }
   .portrait > img {
-    object-position: 0 0;
     transform: translateX(100%) scale(-1.3, 1.3);
   }
   .portrait .original {

@@ -86,6 +86,9 @@ function setProgress(element: HTMLElement, name: string, progress: number) {
     element.style.setProperty(name, value);
 }
 
+// How far down the viewport the notebook sits when it replaces the coffee.
+const handoff = 0.53;
+
 function useSection() {
   const [active, setActive] = useState(0);
   useLayoutEffect(() => {
@@ -94,14 +97,15 @@ function useSection() {
       (element) => "#" + element.id === location.hash
     );
     initial?.scrollIntoView({ behavior: "instant" });
-    const about = document.getElementById("about")!;
-    const work = document.getElementById("work")!;
-    const notebook = document.getElementById("document")!;
+    const [, work, notebook, , , about] = elements;
     const header = document.querySelector("header")!;
     const root = document.documentElement;
     const nativeScroll =
       CSS.supports("animation-timeline: view()") &&
       CSS.supports("animation-range: entry-crossing 47% entry-crossing 100%");
+    // Older browsers keep the copy in normal flow and reveal it later.
+    const reveal = nativeScroll ? handoff : 0.14;
+    const fadeDistance = nativeScroll ? 0.23 : 0.14;
     const compact = window.matchMedia(
       "(max-aspect-ratio: 6/5), (max-width: 760px)"
     );
@@ -110,24 +114,19 @@ function useSection() {
       const headerHeight = compact.matches ? header.offsetHeight : 0;
       // Clear the coffee copy before the notebook fills the frame.
       const notebookTop = notebook.getBoundingClientRect().top / height;
-      const handoff = 0.53;
       const index = elements.findLastIndex((element) => {
         if (element === notebook) return notebookTop <= handoff;
         // Start the coffee close-up once Home has cleared the header.
         const threshold =
-          compact.matches && element.id === "work"
+          compact.matches && element === work
             ? headerHeight + 1
             : height * 0.45;
         return element.getBoundingClientRect().top <= threshold;
       });
-      const distance = compact.matches
-        ? about.getBoundingClientRect().top - headerHeight
-        : 0;
+      const distance = about.getBoundingClientRect().top - headerHeight;
       setActive(Math.max(0, index));
+      // Styles are written after every measurement to avoid forced reflows.
       setProgress(work, "--coffee-opacity", (notebookTop - handoff) / 0.29);
-      // Older browsers keep the copy in normal flow and reveal it later.
-      const reveal = nativeScroll ? handoff : 0.14;
-      const fadeDistance = nativeScroll ? 0.23 : 0.14;
       setProgress(
         notebook,
         "--pdf-opacity",
