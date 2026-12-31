@@ -996,6 +996,9 @@ h3 {
   }
 }
 @media (max-width: 560px) {
+  section#about {
+    --portrait-inset: clamp(32px, 9vw, 48px);
+  }
   /* Soften scrolling copy without covering the studio with a solid bar. */
   .background:not([data-view="about"]) + header {
     -webkit-backdrop-filter: blur(14px);
