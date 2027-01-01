@@ -4,11 +4,11 @@ import {
   Suspense,
   useLayoutEffect,
   useState,
+  useSyncExternalStore,
   type ReactNode
 } from "react";
 import studio from "./assets/images/studio-wall.webp";
 import portrait from "./assets/images/portrait.webp";
-import resume from "./assets/documents/resume.pdf";
 
 const Studio = lazy(() => import("./Studio"));
 const sections = [
@@ -68,7 +68,19 @@ const lab = [
     "ai-learning-lab/tree/main/scrims/06-context-engineering"
   ]
 ];
+// A fixed address, so search results survive résumé updates.
+const resume = import.meta.env.BASE_URL + "resume.pdf";
 const github = "https://github.com/theresa-de-ocampo/";
+
+const subscribe = () => () => {};
+// False in the prerendered HTML and while hydrating it, true afterwards.
+function useHydrated() {
+  return useSyncExternalStore(
+    subscribe,
+    () => true,
+    () => false
+  );
+}
 
 class SceneBoundary extends Component<{ children: ReactNode }> {
   state = { failed: false };
@@ -296,6 +308,7 @@ function About() {
 }
 
 function Contact() {
+  const hydrated = useHydrated();
   return (
     <section id="contact" tabIndex={-1}>
       <div className="copy">
@@ -314,7 +327,7 @@ function Contact() {
         </div>
       </div>
       <footer className="edge">
-        Theresa De Ocampo · {new Date().getFullYear()}
+        Theresa De Ocampo · {hydrated && new Date().getFullYear()}
       </footer>
     </section>
   );
@@ -322,6 +335,7 @@ function Contact() {
 
 function App() {
   const active = useSection();
+  const hydrated = useHydrated();
   const [preview, setPreview] = useState(-1);
   return (
     <>
@@ -338,7 +352,7 @@ function App() {
         </div>
         <SceneBoundary>
           <Suspense fallback={null}>
-            <Studio view={active} preview={preview} />
+            {hydrated && <Studio view={active} preview={preview} />}
           </Suspense>
         </SceneBoundary>
       </div>

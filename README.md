@@ -10,7 +10,7 @@ Built with React, TypeScript, Vite, Three.js, and Tailwind CSS (base styles).
 ```sh
 npm install
 npm run dev      # start the dev server
-npm run build    # type-check and build into dist/
+npm run build    # type-check, build, and prerender into dist/
 npm run preview  # serve the production build
 npm run lint
 ```
@@ -25,5 +25,7 @@ npm run lint
 | `src/furniture.ts`     | Desk, props, and lighting                           |
 | `src/illustrations.ts` | Canvas-drawn textures, notebook pages, and monitor  |
 | `src/index.css`        | Layout and styling for desktop and mobile           |
+| `src/prerender.tsx`    | Build-time HTML and structured data for search      |
+| `public/resume.pdf`    | Résumé; replace in place so its URL never changes   |
 
 The scene draws only when something changes, and its shadows are rendered once.
