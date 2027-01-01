@@ -26,7 +26,7 @@ const projects = [
     stack: "Node.js · Azure Service Bus · Mollie",
     title: <>Coffee. On repeat.</>,
     description: "Subscriptions, payments, and the systems connecting them.",
-    closing: "Four years of building what happens behind the checkout."
+    closing: "Three years of building what happens behind the checkout."
   },
   {
     label: "02 / DOCUMENT AI",
